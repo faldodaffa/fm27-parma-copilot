@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FM27 Tactical & Moneyball Co-Pilot (Universal Edition)</title>
+<style>
+  /* DESIGN.md: Grounded European Club-Analyst Style | Dial: ENERGY 2 / RHYTHM 2 / MOTION 1 */
+  /* Palette: 2 Core Colors (Club Navy #1E3A8A, Club Gold #EAB308) + 1 Accent (Pitch Emerald #10B981) + Neutrals */
+  :root {
+    --bg-canvas: #0E131B;
+    --bg-surface: #151C28;
+    --bg-surface-alt: #1C2536;
+    --border-subtle: #2A364C;
+    --border-strong: #3B4C6B;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+    --core-navy: #1E3A8A;
+    --core-navy-soft: rgba(30, 58, 138, 0.25);
+    --core-gold: #EAB308;
+    --core-gold-text: #FACC15;
+    --core-gold-soft: rgba(234, 179, 8, 0.14);
+    --accent-emerald: #10B981;
+    --accent-emerald-text: #34D399;
+    --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+    --status-danger: #EF4444;
+    --status-danger-text: #F87171;
+    --status-danger-soft: rgba(239, 68, 68, 0.14);
+    --focus-ring: #FACC15;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  [data-theme="light"] {
+    --bg-canvas: #F4F6F9;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #EEF2F6;
+    --border-subtle: #CBD5E1;
+    --border-strong: #94A3B8;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --core-navy: #1E3A8A;
+    --core-navy-soft: rgba(30, 58, 138, 0.08);
+    --core-gold: #CA8A04;
+    --core-gold-text: #A16207;
+    --core-gold-soft: rgba(202, 138, 4, 0.12);
+    --accent-emerald: #059669;
+    --accent-emerald-text: #047857;
+    --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+    --status-danger: #DC2626;
+    --status-danger-text: #B91C1C;
+    --status-danger-soft: rgba(220, 38, 38, 0.1);
+    --focus-ring: #1E3A8A;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* R-39 & R-32: Native affordances & keyboard focus */
+  a[href], button, summary, select, input[type="file"], label[for] { cursor: pointer; }
+  button:disabled, select:disabled, input:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Header & Profile Bar */
+  header {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 20px;
+  }
+  .header-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  /* Identity Motif: Vertical Club Crest Stripe */
+  .club-crest-bar {
+    width: 6px;
+    height: 36px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, var(--core-gold) 0%, var(--core-navy) 100%);
+    flex-shrink: 0;
+  }
+  h1 {
+    font-size: 1.15rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-sub {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+
+  .profile-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  select, input[type="text"], input[type="number"], textarea {
+    background: var(--bg-surface-alt);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    min-height: 44px;
+  }
+  select:hover, input:hover, textarea:hover {
+    border-color: var(--border-strong);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-alt);
+    color: var(--text-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn:hover { background: var(--core-navy-soft); border-color: var(--border-strong); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary {
+    background: var(--core-navy);
+    color: #FFFFFF;
+    border-color: var(--core-navy);
+  }
+  .btn-primary:hover { background: #1D4ED8; }
+  .btn-accent {
+    background: var(--accent-emerald);
+    color: #052E16;
+    border-color: var(--accent-emerald);
+  }
+  .btn-accent:hover { filter: brightness(1.06); }
+  .btn-danger {
+    background: var(--status-danger-soft);
+    color: var(--status-danger-text);
+    border-color: var(--status-danger);
+  }
+
+  /* Navigation Tabs (R-03 tap target >= 44px) */
+  nav {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0 20px;
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+  }
+  .tab-btn {
+    min-height: 46px;
+    padding: 10px 16px;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text-primary); }
+  .tab-btn[aria-selected="true"] {
+    color: var(--core-gold-text);
+    border-bottom-color: var(--core-gold);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1320px;
+    margin: 20px auto;
+    padding: 0 20px 40px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Focal Summary Strip (Asymmetric Rhythm) */
+  .focal-banner {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-left: 4px solid var(--core-gold);
+    border-radius: var(--radius-md);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 900px) {
+    .focal-banner { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 520px) {
+    .focal-banner { grid-template-columns: 1fr; }
+  }
+  .metric-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  .metric-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .metric-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Grids & Panels */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 920px) {
+    .split-layout { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .panel h2 {
+    font-size: 1.05rem;
+    margin: 0 0 6px;
+  }
+  .panel p.desc {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+  }
+
+  /* Status Tags */
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    font-size: 0.76rem;
+    font-weight: 700;
+  }
+  .tag-pass { background: var(--accent-emerald-soft); color: var(--accent-emerald-text); }
+  .tag-warn { background: var(--core-gold-soft); color: var(--core-gold-text); }
+  .tag-fail { background: var(--status-danger-soft); color: var(--status-danger-text); }
+  .tag-neutral { background: var(--core-navy-soft); color: var(--text-primary); }
+
+  /* Forms & Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .field label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  /* Dropzone */
+  .dropzone {
+    border: 2px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    text-align: center;
+    background: var(--bg-surface-alt);
+    margin-bottom: 14px;
+  }
+  .dropzone.dragover {
+    border-color: var(--core-gold);
+    background: var(--core-gold-soft);
+  }
+
+  /* Tables (Responsive scroll without page overflow) */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+    white-space: nowrap;
+  }
+  th {
+    background: var(--bg-surface-alt);
+    color: var(--text-secondary);
+    font-weight: 700;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Checklist & Decision Output */
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent-emerald);
+  }
+
+  .decision-box {
+    background: var(--bg-surface-alt);
+    border-left: 4px solid var(--accent-emerald);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .decision-box ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+  .decision-box li { margin-bottom: 6px; }
+
+  /* UI States: Empty, Loading, Error (R-27) */
+  .state-banner {
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    border: 1px solid var(--border-subtle);
+  }
+  .state-empty { background: var(--bg-surface-alt); color: var(--text-secondary); }
+  .state-loading { background: var(--core-gold-soft); color: var(--core-gold-text); border-color: var(--core-gold); }
+  .state-error { background: var(--status-danger-soft); color: var(--status-danger-text); border-color: var(--status-danger); }
+
+  /* Modal (R-32 Escape closable) */
+  dialog {
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    max-width: 540px;
+    width: calc(100% - 32px);
+  }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
+
+  footer {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 16px 20px 32px;
+    border-top: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-block">
+      <div class="club-crest-bar" aria-hidden="true"></div>
+      <div>
+        <h1>FM27 Tactical &amp; Moneyball Co-Pilot</h1>
+        <p class="brand-sub" id="active-club-subtitle">Profil Aktif: Parma Calcio 1913 (Serie A)</p>
+      </div>
+    </div>
+
+    <div class="profile-controls">
+      <label for="profile-select" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pilih Profil Save</label>
+      <select id="profile-select" aria-label="Pilih Profil Save"></select>
+      <button type="button" class="btn btn-primary" id="btn-open-new-profile">+ Profil Baru</button>
+      <button type="button" class="btn" id="btn-export-json">Export JSON</button>
+      <label for="import-json-input" class="btn" tabindex="0" role="button">Import JSON</label>
+      <input type="file" id="import-json-input" accept=".json" style="display:none;">
+      <button type="button" class="btn" id="btn-toggle-theme" aria-label="Ganti Tema Terang atau Gelap">Tema: Gelap</button>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Navigasi Utama">
+  <div class="nav-inner" role="tablist">
+    <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-warroom" id="tab-warroom">Matchday War Room</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-squad" id="tab-squad">Skuad &amp; Regulasi Liga</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-moneyball" id="tab-moneyball">Audit Moneyball</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-shadow" id="tab-shadow">Shadow Squad &amp; Kontrak</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai">Local AI Bridge</button>
+  </div>
+</nav>
+
+<main>
+  <!-- Focal Point Summary Strip -->
+  <section class="focal-banner" aria-label="Ringkasan Status Klub">
+    <div>
+      <div class="metric-label">Taktik Utama &amp; Gaya</div>
+      <div class="metric-value" id="kpi-tactic">WeserSaft 3-4-1-2</div>
+      <div class="metric-note" id="kpi-tactic-note">Balanced | Solidity 96 | Sub-top</div>
+    </div>
+    <div>
+      <div class="metric-label">Kepatuhan Skuad Senior</div>
+      <div class="metric-value num" id="kpi-squad-cap">22 / 25</div>
+      <div class="metric-note" id="kpi-league-name">Aturan: Serie A (U-22 Gratis)</div>
+    </div>
+    <div>
+      <div class="metric-label">Batas Gaji Mingguan (Wage Cap)</div>
+      <div class="metric-value num" id="kpi-wage-cap">£35,000 / pekan</div>
+      <div class="metric-note" id="kpi-buy-age">Target Beli: Usia &le; 23 thn</div>
+    </div>
+    <div>
+      <div class="metric-label">Radar Kontrak Kritis (&le; 18 Bln)</div>
+      <div class="metric-value num" id="kpi-contract-alert">1 Pemain</div>
+      <div class="metric-note" id="kpi-national-target">Proyek Timnas: Italia</div>
+    </div>
+  </section>
+
+  <!-- TAB 1: MATCHDAY WAR ROOM -->
+  <section id="panel-warroom" class="tab-panel active" role="tabpanel" aria-labelledby="tab-warroom">
+    <div class="split-layout">
+      <div>
+        <div class="panel">
+          <h2>Decision Tree Pertandingan (Plan A / B / C)</h2>
+          <p class="desc">Pilih situasi nyata di lapangan untuk mendapatkan penyesuaian taktik instan sesuai formasi aktif.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="formation-select">Formasi Aktif Saat Ini</label>
+              <select id="formation-select">
+                <option value="3-4-1-2">3-4-1-2 (WeserSaft Counter-Control)</option>
+                <option value="4-2-3-1">4-2-3-1 (Control / Gegenpress)</option>
+                <option value="4-3-3">4-3-3 (DM Wide / High Press)</option>
+                <option value="3-5-2">3-5-2 (Compact Midfield)</option>
+                <option value="4-4-2">4-4-2 (Direct Low-Mid Block)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="scenario-select">Situasi Laga Real-Time</label>
+              <select id="scenario-select">
+                <option value="start">Plan A: Kick-off &amp; 60 Menit Pertama</option>
+                <option value="hold_lead">Plan B: Menit 70+ Unggul 1-0 &amp; Lawan Menekan</option>
+                <option value="chasing">Plan C: Menit 60+ Tertinggal atau Buntu (xG Rendah)</option>
+                <option value="cross_concede">Masalah: Kebobolan dari Umpan Silang Sayap</option>
+                <option value="wb_tired">Masalah: Wing-Back / Bek Sayap Kelelahan</option>
+                <option value="vs_352">Lawan Pakai 3-5-2 (Inter / Atalanta)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="decision-box" id="decision-output" aria-live="polite"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Log Evaluasi Siklus 5 Pertandingan</h2>
+          <p class="desc">Catat hasil dan selisih xG setiap laga. Jika selisih xG negatif dalam 5 laga beruntun, lakukan koreksi terukur.</p>
+
+          <form id="match-log-form" class="form-grid">
+            <div class="field">
+              <label for="log-opponent">Lawan (Kandang/Tandang)</label>
+              <input type="text" id="log-opponent" placeholder="Misal: Bologna (H)" required>
+            </div>
+            <div class="field">
+              <label for="log-score">Skor Akhir</label>
+              <input type="text" id="log-score" placeholder="Misal: 2-1" required>
+            </div>
+            <div class="field">
+              <label for="log-xg">xG Kita vs xG Lawan</label>
+              <input type="text" id="log-xg" placeholder="Misal: 1.65 - 0.82" required>
+            </div>
+            <div class="field" style="justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Catat Laga</button>
+            </div>
+          </form>
+
+          <div id="match-log-container"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="panel">
+          <h2>Checklist 4 Pilar Tactical Effectiveness</h2>
+          <p class="desc">Selesaikan sebelum menekan tombol Kick-Off agar pemain kuda hitam tampil di atas ekspektasi.</p>
+
+          <div id="prematch-checklist">
+            <label class="checklist-item">
+              <input type="checkbox" data-check="buyin">
+              <span><strong>Player Buy-In &amp; Moral:</strong> Puji latihan pemain (rating &ge; 7.8) dan puji perilaku pemain kunci agar moral minimal <em>Very Good</em>.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-check="nextmatch">
+              <span><strong>Next Match Info &amp; OI:</strong> Set <em>Trigger Press</em> pada playmaker/DM lawan dan <em>Show onto Weaker Foot</em> pada winger cepat lawan.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-check="setpieces">
+              <span><strong>Senjata Set Pieces:</strong> Pastikan eksekutor sudut terbaik mengarah ke tiang dekat (<em>Near Post</em>) dan 2 bek tertinggi menyerang tiang dekat.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" data-check="ability">
+              <span><strong>Player Ability Fit:</strong> Cek kebugaran fisik (Condition hijau penuh) untuk posisi paling menguras stamina (Wing-Back &amp; Box-to-Box).</span>
+            </label>
+          </div>
+          <div style="margin-top:12px;">
+            <button type="button" class="btn" id="btn-reset-checklist">Reset Checklist Laga Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SQUAD & LEAGUE COMPLIANCE -->
+  <section id="panel-squad" class="tab-panel" role="tabpanel" aria-labelledby="tab-squad">
+    <div class="panel">
+      <h2>Impor Skuad FM27 (Ctrl + P &rarr; Web Page .html)</h2>
+      <p class="desc">Ekspor tampilan skuad dari layar FM27 (Ctrl + P &rarr; Web Page), lalu lepas file .html di kotak ini untuk memperbarui daftar pemain dan regulasi liga secara otomatis.</p>
+
+      <div class="dropzone" id="squad-dropzone" tabindex="0">
+        <p style="margin:0 0 8px;font-weight:600;">Tarik &amp; Lepas file ekspor skuad FM27 (.html) ke sini</p>
+        <label for="squad-file-input" class="btn btn-primary" role="button" tabindex="0">Pilih File .html dari Laptop/iPad</label>
+        <input type="file" id="squad-file-input" accept=".html,.htm" style="display:none;">
+      </div>
+
+      <div id="squad-import-status" aria-live="polite"></div>
+
+      <div class="form-grid" style="margin-top:14px;">
+        <div class="field">
+          <label for="league-rule-select">Preset Regulasi Liga</label>
+          <select id="league-rule-select">
+            <option value="serie_a">Serie A (25 Senior, U-22 Gratis, 4 HGC, 4 HGN, 2 Non-EU/musim)</option>
+            <option value="premier_league">Premier League (25 Senior, U-21 Gratis, 8 HGN, ESC)</option>
+            <option value="la_liga">La Liga (25 Senior, Maks. 3 Non-EU, Salary Cap)</option>
+            <option value="bundesliga">Bundesliga (Min. 12 Pemain Jerman + 4 HGC)</option>
+            <option value="custom">Custom Ruleset (Bebas Atur)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="squad-search">Cari Pemain / Posisi / Status HG</label>
+          <input type="text" id="squad-search" placeholder="Ketik nama, posisi, atau HGC...">
+        </div>
+      </div>
+
+      <div id="compliance-summary" style="margin-bottom:14px;"></div>
+      <div class="table-wrap" id="squad-table-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: MONEYBALL AUDITOR -->
+  <section id="panel-moneyball" class="tab-panel" role="tabpanel" aria-labelledby="tab-moneyball">
+    <div class="split-layout">
+      <div class="panel">
+        <h2>Kalkulator Audit Rekrutan Moneyball</h2>
+        <p class="desc">Uji kelayakan target transfer sebelum mengajukan tawaran agar terhindar dari pemain mahal bergaji tinggi.</p>
+
+        <form id="moneyball-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="mb-name">Nama Pemain</label>
+              <input type="text" id="mb-name" placeholder="Misal: Johan Megnan" required>
+            </div>
+            <div class="field">
+              <label for="mb-age">Usia (Tahun)</label>
+              <input type="number" id="mb-age" min="15" max="40" value="20" required>
+            </div>
+            <div class="field">
+              <label for="mb-nation">Kebangsaan</label>
+              <input type="text" id="mb-nation" placeholder="Misal: Italia / Prancis" required>
+            </div>
+            <div class="field">
+              <label for="mb-role">Peran Target</label>
+              <select id="mb-role">
+                <option value="striker">Striker (NP-xG/90 &ge; 0.45)</option>
+                <option value="creator">AM / Playmaker (xA + Key Passes/90 &ge; 2.2)</option>
+                <option value="wingback">Wing-Back (Crosses/90 &ge; 1.2 &amp; Stamina)</option>
+                <option value="defender">CB / DM (Tackles Won &ge; 80%)</option>
+                <option value="gk">Goalkeeper (xG Prevented &gt; 0)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mb-fee">Harga Transfer (£ Juta)</label>
+              <input type="number" id="mb-fee" step="0.1" min="0" value="3.5" required>
+            </div>
+            <div class="field">
+              <label for="mb-wage">Permintaan Gaji (£/pekan)</label>
+              <input type="number" id="mb-wage" step="500" min="0" value="18000" required>
+            </div>
+            <div class="field">
+              <label for="mb-metric">Nilai Metrik Utama /90</label>
+              <input type="number" id="mb-metric" step="0.01" value="0.52" required>
+            </div>
+            <div class="field">
+              <label for="mb-eu">Status Paspor</label>
+              <select id="mb-eu">
+                <option value="eu">EU / Domestik (Aman)</option>
+                <option value="noneu">Non-EU Luar Liga (Pakai Slot)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-accent">Jalankan Audit Moneyball</button>
+        </form>
+
+        <div id="mb-audit-result" style="margin-top:16px;" aria-live="polite"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Shortlist &amp; Target Tersimpan</h2>
+        <p class="desc">Daftar kandidat hasil audit profil aktif, termasuk impor cepat dari file scouting FM27.</p>
+        <div style="margin-bottom:12px;">
+          <label for="scouting-file-input" class="btn" role="button" tabindex="0">Impor Shortlist FM27 (.html)</label>
+          <input type="file" id="scouting-file-input" accept=".html,.htm" style="display:none;">
+        </div>
+        <div id="shortlist-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SHADOW SQUAD & CONTRACTS -->
+  <section id="panel-shadow" class="tab-panel" role="tabpanel" aria-labelledby="tab-shadow">
+    <div class="panel">
+      <h2>Matriks Shadow Squad (1 Inti + 1 Suksesor + 1 Loan Farm)</h2>
+      <p class="desc">Pastikan setiap posisi inti memiliki suksesor siap pakai sebelum menjual bintang utama di harga puncak.</p>
+      <div class="table-wrap" id="shadow-table-container"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Radar Kontrak Kritis &amp; Pemantauan Pinjaman</h2>
+      <p class="desc">Pemain dengan sisa kontrak &le; 18 bulan otomatis ditandai untuk segera diperpanjang atau dijual.</p>
+      <div id="contract-radar-container"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: LOCAL AI BRIDGE -->
+  <section id="panel-ai" class="tab-panel" role="tabpanel" aria-labelledby="tab-ai">
+    <div class="split-layout">
+      <div class="panel">
+        <h2>1-Click Context Builder (Untuk AI Lokal / Offline)</h2>
+        <p class="desc">Ringkasan otomatis kondisi skuad, taktik, dan anggaran profil aktif. Salin dan tempel ke LM Studio atau Ollama tanpa perlu mengetik ulang konteks save.</p>
+        <textarea id="ai-context-box" rows="11" style="width:100%;font-family:monospace;font-size:0.84rem;" readonly></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="btn-copy-context">Salin Ringkasan Konteks</button>
+          <span id="copy-feedback" class="metric-note" style="align-self:center;" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Koneksi Langsung LM Studio / Ollama (Opsional)</h2>
+        <p class="desc">Hubungkan ke server AI lokal di laptop (misal model Llama 3.2 3B atau Qwen 2.5 3B) secara 100% offline.</p>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="ai-endpoint">Alamat Local Endpoint</label>
+          <input type="text" id="ai-endpoint" value="http://localhost:1234/v1/chat/completions">
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="ai-prompt">Pertanyaan ke Asisten Manajer Lokal</label>
+          <textarea id="ai-prompt" rows="3" placeholder="Misal: Lawan memakai 4-3-3 dengan winger sangat cepat, penyesuaian apa yang aman untuk babak kedua?"></textarea>
+        </div>
+        <button type="button" class="btn btn-accent" id="btn-ask-local-ai">Kirim ke AI Lokal</button>
+        <div id="local-ai-response" style="margin-top:14px;" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal Buat Profil Save Baru -->
+<dialog id="new-profile-dialog" aria-labelledby="dialog-title">
+  <h2 id="dialog-title" style="margin-top:0;">Buat Profil Save Klub Baru</h2>
+  <p class="desc">Gunakan co-pilot ini untuk klub dan liga mana saja di FM27.</p>
+  <form id="new-profile-form">
+    <div class="form-grid">
+      <div class="field">
+        <label for="np-club">Nama Klub</label>
+        <input type="text" id="np-club" placeholder="Misal: Brighton &amp; Hove Albion" required>
+      </div>
+      <div class="field">
+        <label for="np-league">Regulasi Liga</label>
+        <select id="np-league">
+          <option value="serie_a">Serie A (Italia)</option>
+          <option value="premier_league">Premier League (Inggris)</option>
+          <option value="la_liga">La Liga (Spanyol)</option>
+          <option value="bundesliga">Bundesliga (Jerman)</option>
+          <option value="custom">Custom Ruleset</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="np-tactic">Taktik Utama</label>
+        <input type="text" id="np-tactic" placeholder="Misal: 4-2-3-1 Control" required>
+      </div>
+      <div class="field">
+        <label for="np-wage">Batas Gaji (£/pekan)</label>
+        <input type="number" id="np-wage" value="45000" step="1000" required>
+      </div>
+      <div class="field">
+        <label for="np-age">Batas Usia Beli Maks.</label>
+        <input type="number" id="np-age" value="23" min="16" max="35" required>
+      </div>
+      <div class="field">
+        <label for="np-nation">Negara Target Proyek Timnas</label>
+        <input type="text" id="np-nation" placeholder="Misal: Inggris" required>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+      <button type="button" class="btn" id="btn-close-dialog">Batal</button>
+      <button type="submit" class="btn btn-primary">Simpan Profil</button>
+    </div>
+  </form>
+</dialog>
+
+<footer>
+  <span>FM27 Tactical &amp; Moneyball Co-Pilot v1.0 (100% Offline Single-File)</span>
+  <span>Penyimpanan Lokal Browser (localStorage) | Ekspor JSON untuk Sinkronisasi Laptop &amp; iPad</span>
+</footer>
+
+<script>
+(function() {
+  "use strict";
+
+  const STORAGE_KEY = "fm27_copilot_state_v1";
+
+  const LEAGUE_RULES = {
+    serie_a: { label: "Serie A (25 Senior, U-22 Gratis, 4 HGC, 4 HGN, 2 Non-EU/musim)", maxSenior: 25, uFreeAge: 22, minHGC: 4, minHGN: 4, maxNonEU: 2 },
+    premier_league: { label: "Premier League (25 Senior, U-21 Gratis, 8 HGN, ESC)", maxSenior: 25, uFreeAge: 21, minHGC: 0, minHGN: 8, maxNonEU: 99 },
+    la_liga: { label: "La Liga (25 Senior, Maks. 3 Non-EU, Salary Cap)", maxSenior: 25, uFreeAge: 19, minHGC: 0, minHGN: 0, maxNonEU: 3 },
+    bundesliga: { label: "Bundesliga (Min. 12 Pemain Jerman + 4 HGC)", maxSenior: 99, uFreeAge: 19, minHGC: 4, minHGN: 12, maxNonEU: 99 },
+    custom: { label: "Custom Ruleset (Fleksibel)", maxSenior: 25, uFreeAge: 21, minHGC: 0, minHGN: 0, maxNonEU: 99 }
+  };
+
+  const TACTIC_ADVICE = {
+    "3-4-1-2": {
+      start: [
+        "Gunakan Mentalitas Balanced dengan garis pertahanan Mid-Block untuk menjaga kekompakan 3 bek tengah.",
+        "Pastikan kedua Wing-Back mendapat instruksi Stay Wider untuk membuka lebar serangan saat transisi.",
+        "Gunakan kombinasi 1 Deep-Lying Forward (Support) dan 1 Advanced Forward (Attack) agar tidak terisolasi."
+      ],
+      hold_lead: [
+        "Turunkan Mentalitas menjadi Cautious dan aktifkan Time Wasting (Sometimes/Frequently).",
+        "Ganti Wing-Back yang kondisinya di bawah 72% dengan pemain segar; lebar lapangan sangat bergantung pada mereka.",
+        "Ubah peran salah satu DM menjadi Anchor atau Defend duty untuk menutup ruang di depan 3 bek."
+      ],
+      chasing: [
+        "Naikkan Mentalitas ke Positive dan tingkatkan Tempo menjadi Slightly Higher.",
+        "Ubah peran Attacking Midfielder menjadi Shadow Striker untuk menambah jumlah pemain di kotak penalti.",
+        "Aktifkan Pass Into Space dan dorong garis tekanan (Line of Engagement) ke High Press pada 15 menit terakhir."
+      ],
+      cross_concede: [
+        "Set Opposition Instructions: Tight Marking dan Show onto Weaker Foot pada winger serta full-back lawan.",
+        "Ubah lebar pertahanan (Defensive Width) menjadi Standard atau Slightly Wider agar Wing-Back lebih cepat menutup sisi luar.",
+        "Instruksikan bek tengah terluar (WCB/CB) untuk lebih agresif menutup ruang half-space."
+      ],
+      wb_tired: [
+        "Segera lakukan substitusi pada menit ke-60 hingga ke-65 untuk posisi WBR/WBL.",
+        "Jika stok Wing-Back habis, turunkan tempo dan ubah peran Wing-Back menjadi Full-Back (Support) atau Defensive Winger agar tidak terus-menerus sprint naik-turun."
+      ],
+      vs_352: [
+        "Duel lini tengah akan ketat (3v3). Instruksikan AM (Trequartista/AP) untuk Roam From Position mencari ruang di belakang DM lawan.",
+        "Fokuskan distribusi umpan melalui sisi sayap (Focus Play Down Left/Right) untuk mengeksploitasi 1v1 Wing-Back."
+      ]
+    },
+    "default": {
+      start: [
+        "Mulai dengan Mentalitas Balanced untuk membaca pola serangan lawan pada 15 menit awal.",
+        "Jaga jarak antarlini tetap rapat agar transisi bertahan tidak mudah ditembus umpan terobosan."
+      ],
+      hold_lead: [
+        "Turunkan Mentalitas ke Cautious, turunkan Tempo, dan aktifkan Time Wasting setelah menit ke-75.",
+        "Masukkan gelandang bertahan segar untuk memutus alur bola di area tengah."
+      ],
+      chasing: [
+        "Naikkan Mentalitas ke Positive, aktifkan Pass Into Space, dan dorong full-back/wing-back lebih agresif.",
+        "Tambah opsi penyerang di kotak penalti melalui peran Attack duty pada gelandang serang."
+      ],
+      cross_concede: [
+        "Aktifkan Stop Crosses dan set Opposition Instructions pada penyuplai umpan silang utama lawan.",
+        "Pastikan bek tengah dengan kemampuan Heading dan Jumping Reach terbaik berada di posisi sentral."
+      ],
+      wb_tired: [
+        "Prioritaskan pergantian pemain di posisi sayap pada menit ke-60 agar sisi tepi tidak dieksploitasi lawan."
+      ],
+      vs_352: [
+        "Manfaatkan keunggulan jumlah pemain di area sayap untuk memaksa bek tengah terluar lawan keluar dari posisinya."
+      ]
+    }
+  };
+
+  const DEFAULT_PROFILES = {
+    parma_fm27: {
+      id: "parma_fm27",
+      clubName: "Parma Calcio 1913",
+      league: "serie_a",
+      tacticName: "WeserSaft 3-4-1-2",
+      tacticNote: "Balanced | Solidity 96 | Sub-top",
+      formation: "3-4-1-2",
+      wageCap: 35000,
+      maxBuyAge: 23,
+      nationalTarget: "Italia",
+      squad: [
+        { name: "Zion Suzuki", age: 24, pos: "GK", nation: "Jepang", hg: "Non-HG", wage: 24000, contract: "2029", value: "£18M", avRat: "7.04", status: "Inti" },
+        { name: "Alessandro Circati", age: 23, pos: "DC", nation: "Australia/Italia", hg: "HGC", wage: 19500, contract: "2029", value: "£14M", avRat: "7.12", status: "Inti" },
+        { name: "Diego Carlos", age: 33, pos: "DC", nation: "Brasil", hg: "Non-HG", wage: 52000, contract: "2027 (Pinjaman)", value: "Loan", avRat: "6.98", status: "Pinjaman" },
+        { name: "Enrico Delprato", age: 27, pos: "DC / WBR", nation: "Italia", hg: "HGN", wage: 22000, contract: "2028", value: "£9.5M", avRat: "7.05", status: "Inti" },
+        { name: "Emanuele Valeri", age: 28, pos: "WBL", nation: "Italia", hg: "HGN", wage: 21000, contract: "2028", value: "£8.2M", avRat: "7.01", status: "Inti" },
+        { name: "Mandela Keita", age: 24, pos: "DM / MC", nation: "Belgia", hg: "Non-HG", wage: 25000, contract: "2029", value: "£15M", avRat: "7.08", status: "Inti" },
+        { name: "Adrián Bernabé", age: 25, pos: "DM / AMC", nation: "Spanyol", hg: "HGC", wage: 23000, contract: "2027 (Kritis)", value: "£22M", avRat: "7.24", status: "Inti" },
+        { name: "Gaetano Oristanio", age: 24, pos: "AMC / ST", nation: "Italia", hg: "HGN", wage: 18500, contract: "2029", value: "£11M", avRat: "6.95", status: "Rotasi" },
+        { name: "Ange-Yoan Bonny", age: 23, pos: "ST", nation: "Prancis", hg: "HGC", wage: 20000, contract: "2029", value: "£19M", avRat: "7.15", status: "Inti" },
+        { name: "Mateo Pellegrino", age: 25, pos: "ST", nation: "Argentina/Italia", hg: "Non-HG", wage: 17500, contract: "2029", value: "£9M", avRat: "6.92", status: "Rotasi" }
+      ],
+      shortlist: [
+        { name: "Johan Megnan", age: 19, nation: "Prancis", role: "Striker", fee: 3.2, wage: 12000, metric: 0.54, eu: "eu", verdict: "LOLOS MONEYBALL" },
+        { name: "Winsley Boteli", age: 20, nation: "Swiss", role: "Striker", fee: 4.5, wage: 15000, metric: 0.49, eu: "eu", verdict: "LOLOS MONEYBALL" },
+        { name: "Francesco Pio Esposito", age: 21, nation: "Italia", role: "Striker", fee: 11.0, wage: 24000, metric: 0.51, eu: "eu", verdict: "PROYEK GLI AZZURRI" }
+      ],
+      shadowMatrix: [
+        { slot: "GK", starter: "Zion Suzuki (24)", successor: "Edoardo Corvi (25)", loanFarm: "Prospek Primavera / Casa Pia" },
+        { slot: "DC (Kanan)", starter: "Enrico Delprato (27)", successor: "Botond Balogh (24)", loanFarm: "Bek Muda Italia U-21" },
+        { slot: "DC (Tengah)", starter: "Alessandro Circati (23)", successor: "Mariano Troilo (23)", loanFarm: "Bek Tengah Fisik" },
+        { slot: "DC (Kiri)", starter: "Diego Carlos (Loan)", successor: "Lautaro Valenti (27)", loanFarm: "Target Bek Kiri U-22" },
+        { slot: "WBR / WBL", starter: "Valeri / Coulibaly", successor: "Mathias Løvik (22)", loanFarm: "Wing-Back Stamina 15+" },
+        { slot: "DM (Pivot)", starter: "Mandela Keita (24)", successor: "Nahuel Estévez (30)", loanFarm: "Regista / Ball-Winning U-21" },
+        { slot: "DM / AMC", starter: "Adrián Bernabé (25)", successor: "Gaetano Oristanio (24)", loanFarm: "Playmaker Italia U-21" },
+        { slot: "ST (Duet)", starter: "Bonny & Pellegrino", successor: "Benedyczak / Ondrejka", loanFarm: "Johan Megnan / Winsley Boteli" }
+      ],
+      matchLogs: [],
+      checklist: { buyin: false, nextmatch: false, setpieces: false, ability: false }
+    }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { activeId: "parma_fm27", theme: "dark", profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
+      const parsed = JSON.parse(raw);
+      if (!parsed.profiles || !parsed.activeId) throw new Error("Struktur data tidak valid");
+      return parsed;
+    } catch (e) {
+      return { activeId: "parma_fm27", theme: "dark", profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
+    }
+  }
+
+  let state = loadState();
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function getActiveProfile() {
+    return state.profiles[state.activeId] || Object.values(state.profiles)[0];
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.getElementById("btn-toggle-theme").textContent = state.theme === "dark" ? "Tema: Gelap" : "Tema: Terang";
+  }
+
+  function renderProfileSelector() {
+    const sel = document.getElementById("profile-select");
+    sel.innerHTML = "";
+    Object.values(state.profiles).forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = p.clubName;
+      if (p.id === state.activeId) opt.selected = true;
+      sel.appendChild(opt);
+    });
+  }
+
+  function renderKPIs() {
+    const p = getActiveProfile();
+    const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
+    document.getElementById("active-club-subtitle").textContent = "Profil Aktif: " + p.clubName + " (" + rule.label.split("(")[0].trim() + ")";
+    document.getElementById("kpi-tactic").textContent = p.tacticName;
+    document.getElementById("kpi-tactic-note").textContent = p.tacticNote || ("Formasi: " + p.formation);
+
+    const seniorCount = p.squad.filter(pl => pl.age > rule.uFreeAge && !String(pl.status).toLowerCase().includes("u-20")).length;
+    document.getElementById("kpi-squad-cap").textContent = seniorCount + " / " + rule.maxSenior;
+    document.getElementById("kpi-league-name").textContent = "Aturan: " + rule.label.split("(")[0].trim() + " (U-" + rule.uFreeAge + " Gratis)";
+
+    document.getElementById("kpi-wage-cap").textContent = "£" + Number(p.wageCap).toLocaleString("en-US") + " / pekan";
+    document.getElementById("kpi-buy-age").textContent = "Target Beli: Usia ≤ " + p.maxBuyAge + " thn";
+
+    const criticalContracts = p.squad.filter(pl => String(pl.contract).includes("2027") || String(pl.contract).toLowerCase().includes("kritis"));
+    document.getElementById("kpi-contract-alert").textContent = criticalContracts.length + " Pemain";
+    document.getElementById("kpi-national-target").textContent = "Proyek Timnas: " + p.nationalTarget;
+  }
+
+  function renderDecisionTree() {
+    const formation = document.getElementById("formation-select").value;
+    const scenario = document.getElementById("scenario-select").value;
+    const bank = TACTIC_ADVICE[formation] || TACTIC_ADVICE.default;
+    const tips = bank[scenario] || TACTIC_ADVICE.default[scenario] || [];
+
+    const box = document.getElementById("decision-output");
+    box.innerHTML = "<strong>Rekomendasi Penyesuaian (" + formation + "):</strong><ul>" +
+      tips.map(t => "<li>" + t + "</li>").join("") + "</ul>";
+  }
+
+  function renderMatchLogs() {
+    const p = getActiveProfile();
+    const container = document.getElementById("match-log-container");
+    if (!p.matchLogs || p.matchLogs.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty">Belum ada catatan pertandingan pada profil ini. Catat hasil tiap laga untuk memantau tren performa 5 pertandingan.</div>';
+      return;
+    }
+    const rows = p.matchLogs.slice(-10).reverse().map(m =>
+      "<tr><td>" + m.opponent + "</td><td class='num'><strong>" + m.score + "</strong></td><td class='num'>" + m.xg + "</td></tr>"
+    ).join("");
+    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Lawan</th><th>Skor</th><th>xG (Kita - Lawan)</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function renderChecklist() {
+    const p = getActiveProfile();
+    document.querySelectorAll("#prematch-checklist input[type='checkbox']").forEach(cb => {
+      const key = cb.getAttribute("data-check");
+      cb.checked = Boolean(p.checklist && p.checklist[key]);
+    });
+  }
+
+  function renderSquad() {
+    const p = getActiveProfile();
+    const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
+    document.getElementById("league-rule-select").value = p.league;
+
+    const query = document.getElementById("squad-search").value.trim().toLowerCase();
+    const filtered = p.squad.filter(pl =>
+      pl.name.toLowerCase().includes(query) ||
+      pl.pos.toLowerCase().includes(query) ||
+      pl.hg.toLowerCase().includes(query) ||
+      pl.nation.toLowerCase().includes(query)
+    );
+
+    const hgcCount = p.squad.filter(pl => pl.hg === "HGC").length;
+    const hgnCount = p.squad.filter(pl => pl.hg === "HGN" || pl.hg === "HGC").length;
+    const overWage = p.squad.filter(pl => Number(pl.wage) > Number(p.wageCap) && !String(pl.status).toLowerCase().includes("pinjaman")).length;
+
+    document.getElementById("compliance-summary").innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+      '<span class="tag ' + (hgcCount >= rule.minHGC ? "tag-pass" : "tag-warn") + '">HGC: ' + hgcCount + ' / ' + rule.minHGC + '</span>' +
+      '<span class="tag ' + (hgnCount >= rule.minHGN ? "tag-pass" : "tag-warn") + '">HGN Total: ' + hgnCount + ' / ' + rule.minHGN + '</span>' +
+      '<span class="tag ' + (overWage === 0 ? "tag-pass" : "tag-fail") + '">Melebihi Wage Cap: ' + overWage + ' pemain</span>' +
+      '</div>';
+
+    const container = document.getElementById("squad-table-container");
+    if (filtered.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty" style="margin:12px;">Tidak ada pemain yang cocok dengan pencarian, atau data skuad masih kosong. Impor file ekspor FM27 (.html) di atas.</div>';
+      return;
+    }
+
+    const rows = filtered.map(pl => {
+      const wageNum = Number(pl.wage) || 0;
+      const wageClass = wageNum > p.wageCap ? "tag-fail" : "tag-pass";
+      const isNationalTarget = pl.nation.toLowerCase().includes(p.nationalTarget.toLowerCase());
+      return "<tr>" +
+        "<td><strong>" + pl.name + "</strong>" + (isNationalTarget ? ' <span class="tag tag-neutral">' + p.nationalTarget + '</span>' : "") + "</td>" +
+        "<td class='num'>" + pl.age + "</td>" +
+        "<td>" + pl.pos + "</td>" +
+        "<td>" + pl.nation + "</td>" +
+        "<td><span class='tag tag-neutral'>" + pl.hg + "</span></td>" +
+        "<td class='num'><span class='tag " + wageClass + "'>£" + wageNum.toLocaleString("en-US") + "</span></td>" +
+        "<td>" + pl.contract + "</td>" +
+        "<td class='num'>" + pl.value + "</td>" +
+        "<td class='num'>" + pl.avRat + "</td>" +
+        "</tr>";
+    }).join("");
+
+    container.innerHTML = "<table><thead><tr><th>Nama</th><th>Usia</th><th>Posisi</th><th>Negara</th><th>Status HG</th><th>Gaji/Pekan</th><th>Kontrak</th><th>Valuasi</th><th>Av Rat</th></tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+
+  function renderShortlist() {
+    const p = getActiveProfile();
+    const container = document.getElementById("shortlist-container");
+    if (!p.shortlist || p.shortlist.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty">Belum ada kandidat di shortlist profil ini. Jalankan Audit Moneyball atau impor file scouting FM27 (.html).</div>';
+      return;
+    }
+    const rows = p.shortlist.map(s => {
+      const tagClass = s.verdict.includes("LOLOS") || s.verdict.includes("PROYEK") ? "tag-pass" : (s.verdict.includes("PERHATIAN") ? "tag-warn" : "tag-fail");
+      return "<tr><td><strong>" + s.name + "</strong> (" + s.age + ")</td><td>" + s.role + "</td><td class='num'>£" + s.fee + "M</td><td class='num'>£" + Number(s.wage).toLocaleString("en-US") + "</td><td class='num'>" + s.metric + "</td><td><span class='tag " + tagClass + "'>" + s.verdict + "</span></td></tr>";
+    }).join("");
+    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Peran</th><th>Harga</th><th>Gaji</th><th>Metrik/90</th><th>Keputusan</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function renderShadowAndContracts() {
+    const p = getActiveProfile();
+    const shadowBox = document.getElementById("shadow-table-container");
+    if (!p.shadowMatrix || p.shadowMatrix.length === 0) {
+      shadowBox.innerHTML = '<div class="state-banner state-empty" style="margin:12px;">Matriks Shadow Squad belum diisi untuk profil baru ini.</div>';
+    } else {
+      const sRows = p.shadowMatrix.map(row =>
+        "<tr><td><strong>" + row.slot + "</strong></td><td>" + row.starter + "</td><td>" + row.successor + "</td><td>" + row.loanFarm + "</td></tr>"
+      ).join("");
+      shadowBox.innerHTML = "<table><thead><tr><th>Slot Posisi</th><th>Pemain Inti</th><th>Suksesor (Siap Masuk)</th><th>Prospek Loan Farm</th></tr></thead><tbody>" + sRows + "</tbody></table>";
+    }
+
+    const contractBox = document.getElementById("contract-radar-container");
+    const alerts = p.squad.filter(pl => String(pl.contract).includes("2027") || String(pl.contract).toLowerCase().includes("pinjaman") || String(pl.contract).toLowerCase().includes("kritis"));
+    if (alerts.length === 0) {
+      contractBox.innerHTML = '<div class="state-banner state-empty">Tidak ada kontrak kritis atau pinjaman berisiko tinggi yang terdeteksi.</div>';
+    } else {
+      const cRows = alerts.map(a => {
+        const isLoan = String(a.contract).toLowerCase().includes("pinjaman");
+        const action = isLoan ? "Jangan permanenkan jika gaji melewati Wage Cap; siapkan suksesor." : "Prioritas perpanjangan kontrak segera sebelum memasuki 12 bulan terakhir.";
+        return "<tr><td><strong>" + a.name + "</strong></td><td>" + a.contract + "</td><td class='num'>£" + Number(a.wage).toLocaleString("en-US") + "/pekan</td><td>" + action + "</td></tr>";
+      }).join("");
+      contractBox.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Pemain</th><th>Status Kontrak</th><th>Gaji</th><th>Rekomendasi Tindakan</th></tr></thead><tbody>' + cRows + '</tbody></table></div>';
+    }
+  }
+
+  function renderAIContext() {
+    const p = getActiveProfile();
+    const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
+    const summary = [
+      "=== KONTEKS SAVE FM27 ===",
+      "Klub: " + p.clubName,
+      "Kompetisi & Regulasi: " + rule.label,
+      "Taktik Aktif: " + p.tacticName + " (" + p.formation + ")",
+      "Aturan Moneyball: Maksimal Usia Beli " + p.maxBuyAge + " tahun | Wage Cap £" + Number(p.wageCap).toLocaleString("en-US") + "/pekan",
+      "Proyek Pengembangan Timnas: " + p.nationalTarget,
+      "Jumlah Skuad Terdaftar: " + p.squad.length + " pemain",
+      "Ringkasan 5 Laga Terakhir: " + (p.matchLogs.length ? p.matchLogs.slice(-5).map(m => m.opponent + " " + m.score + " (xG " + m.xg + ")").join("; ") : "Belum ada catatan laga"),
+      "Berikan saran taktis atau transfer yang patuh pada regulasi dan batas gaji di atas."
+    ].join("
+");
+    document.getElementById("ai-context-box").value = summary;
+  }
+
+  function renderAll() {
+    applyTheme();
+    renderProfileSelector();
+    renderKPIs();
+    renderDecisionTree();
+    renderMatchLogs();
+    renderChecklist();
+    renderSquad();
+    renderShortlist();
+    renderShadowAndContracts();
+    renderAIContext();
+  }
+
+  // FM27 Ctrl+P HTML Table Parser
+  function parseFM27HtmlTable(htmlString, mode) {
+    const doc = new DOMParser().parseFromString(htmlString, "text/html");
+    const rows = Array.from(doc.querySelectorAll("table tr"));
+    if (rows.length < 2) throw new Error("Tabel FM27 tidak ditemukan di dalam file. Pastikan file berasal dari fitur Ctrl + P -> Web Page di FM27.");
+
+    const headers = Array.from(rows[0].querySelectorAll("th, td")).map(c => c.textContent.trim().toLowerCase());
+    const idx = {
+      name: headers.findIndex(h => h.includes("name") || h.includes("nama")),
+      age: headers.findIndex(h => h === "age" || h.includes("usia")),
+      pos: headers.findIndex(h => h.includes("pos")),
+      nation: headers.findIndex(h => h.includes("nat") || h.includes("neg")),
+      hg: headers.findIndex(h => h.includes("home") || h.includes("trained") || h.includes("hg")),
+      wage: headers.findIndex(h => h.includes("wage") || h.includes("gaji")),
+      contract: headers.findIndex(h => h.includes("exp") || h.includes("contract") || h.includes("kontrak")),
+      value: headers.findIndex(h => h.includes("val") || h.includes("price") || h.includes("harga")),
+      avRat: headers.findIndex(h => h.includes("av rat") || h.includes("rat"))
+    };
+
+    if (idx.name === -1) throw new Error("Kolom 'Name' tidak terbaca. Gunakan tampilan tabel standar FM27 sebelum menekan Ctrl + P.");
+
+    const items = [];
+    for (let i = 1; i < rows.length; i++) {
+      const cells = Array.from(rows[i].querySelectorAll("td")).map(c => c.textContent.trim());
+      if (!cells[idx.name]) continue;
+      const rawWage = idx.wage !== -1 ? cells[idx.wage].replace(/[^0-9]/g, "") : "0";
+      if (mode === "squad") {
+        items.push({
+          name: cells[idx.name],
+          age: idx.age !== -1 ? (parseInt(cells[idx.age], 10) || 22) : 22,
+          pos: idx.pos !== -1 ? cells[idx.pos] : "-",
+          nation: idx.nation !== -1 ? cells[idx.nation] : "-",
+          hg: idx.hg !== -1 && cells[idx.hg] ? cells[idx.hg] : "Non-HG",
+          wage: parseInt(rawWage, 10) || 0,
+          contract: idx.contract !== -1 ? cells[idx.contract] : "-",
+          value: idx.value !== -1 ? cells[idx.value] : "-",
+          avRat: idx.avRat !== -1 ? cells[idx.avRat] : "-",
+          status: "Inti"
+        });
+      } else {
+        items.push({
+          name: cells[idx.name],
+          age: idx.age !== -1 ? (parseInt(cells[idx.age], 10) || 20) : 20,
+          nation: idx.nation !== -1 ? cells[idx.nation] : "-",
+          role: idx.pos !== -1 ? cells[idx.pos] : "Target",
+          fee: 0,
+          wage: parseInt(rawWage, 10) || 0,
+          metric: idx.avRat !== -1 ? cells[idx.avRat] : "-",
+          eu: "eu",
+          verdict: "IMPOR FM27"
+        });
+      }
+    }
+    return items;
+  }
+
+  function handleSquadFile(file) {
+    const statusBox = document.getElementById("squad-import-status");
+    if (!file) return;
+    statusBox.innerHTML = '<div class="state-banner state-loading">Memproses tabel ekspor FM27...</div>';
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const parsedSquad = parseFM27HtmlTable(evt.target.result, "squad");
+        if (parsedSquad.length === 0) throw new Error("Tidak ada baris pemain yang valid di file tersebut.");
+        const p = getActiveProfile();
+        p.squad = parsedSquad;
+        saveState();
+        renderAll();
+        statusBox.innerHTML = '<div class="state-banner" style="border-color:var(--accent-emerald);color:var(--accent-emerald-text);">Berhasil mengimpor ' + parsedSquad.length + ' pemain dari ' + file.name + '.</div>';
+      } catch (err) {
+        statusBox.innerHTML = '<div class="state-banner state-error">Gagal membaca file: ' + err.message + '</div>';
+      }
+    };
+    reader.onerror = function() {
+      statusBox.innerHTML = '<div class="state-banner state-error">Terjadi kesalahan saat membuka file dari perangkat.</div>';
+    };
+    reader.readAsText(file);
+  }
+
+  // Event Listeners
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.setAttribute("aria-selected", "true");
+      document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+    });
+  });
+
+  document.getElementById("btn-toggle-theme").addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    saveState();
+    applyTheme();
+  });
+
+  document.getElementById("profile-select").addEventListener("change", (e) => {
+    state.activeId = e.target.value;
+    saveState();
+    renderAll();
+  });
+
+  document.getElementById("formation-select").addEventListener("change", (e) => {
+    const p = getActiveProfile();
+    p.formation = e.target.value;
+    saveState();
+    renderDecisionTree();
+    renderAIContext();
+  });
+
+  document.getElementById("scenario-select").addEventListener("change", renderDecisionTree);
+
+  document.getElementById("match-log-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const p = getActiveProfile();
+    p.matchLogs.push({
+      opponent: document.getElementById("log-opponent").value.trim(),
+      score: document.getElementById("log-score").value.trim(),
+      xg: document.getElementById("log-xg").value.trim()
+    });
+    saveState();
+    e.target.reset();
+    renderMatchLogs();
+    renderAIContext();
+  });
+
+  document.querySelectorAll("#prematch-checklist input[type='checkbox']").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const p = getActiveProfile();
+      p.checklist[cb.getAttribute("data-check")] = cb.checked;
+      saveState();
+    });
+  });
+
+  document.getElementById("btn-reset-checklist").addEventListener("click", () => {
+    const p = getActiveProfile();
+    p.checklist = { buyin: false, nextmatch: false, setpieces: false, ability: false };
+    saveState();
+    renderChecklist();
+  });
+
+  // Squad Dropzone & File Input
+  const dz = document.getElementById("squad-dropzone");
+  dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+  dz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dz.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleSquadFile(e.dataTransfer.files[0]);
+  });
+  document.getElementById("squad-file-input").addEventListener("change", (e) => {
+    if (e.target.files && e.target.files[0]) handleSquadFile(e.target.files[0]);
+  });
+
+  document.getElementById("league-rule-select").addEventListener("change", (e) => {
+    const p = getActiveProfile();
+    p.league = e.target.value;
+    saveState();
+    renderKPIs();
+    renderSquad();
+    renderAIContext();
+  });
+
+  document.getElementById("squad-search").addEventListener("input", renderSquad);
+
+  // Moneyball Form
+  document.getElementById("moneyball-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const p = getActiveProfile();
+    const name = document.getElementById("mb-name").value.trim();
+    const age = parseInt(document.getElementById("mb-age").value, 10);
+    const nation = document.getElementById("mb-nation").value.trim();
+    const role = document.getElementById("mb-role").options[document.getElementById("mb-role").selectedIndex].text.split("(")[0].trim();
+    const fee = parseFloat(document.getElementById("mb-fee").value);
+    const wage = parseInt(document.getElementById("mb-wage").value, 10);
+    const metric = parseFloat(document.getElementById("mb-metric").value);
+    const eu = document.getElementById("mb-eu").value;
+
+    const reasons = [];
+    let score = 0;
+
+    if (age <= p.maxBuyAge) { score += 30; reasons.push("Usia " + age + " tahun masuk kriteria nilai jual kembali (<= " + p.maxBuyAge + " thn)."); }
+    else { reasons.push("Usia " + age + " tahun melewati batas ideal pembelian (" + p.maxBuyAge + " thn)."); }
+
+    if (wage <= p.wageCap) { score += 35; reasons.push("Gaji £" + wage.toLocaleString("en-US") + "/pekan aman di bawah Wage Cap klub."); }
+    else { reasons.push("Gaji £" + wage.toLocaleString("en-US") + "/pekan melampaui Wage Cap £" + p.wageCap.toLocaleString("en-US") + "."); }
+
+    if (metric >= 0.45) { score += 25; reasons.push("Output statistik per 90 menit (" + metric + ") melampaui ambang batas kompetisi."); }
+    else { reasons.push("Output statistik per 90 menit (" + metric + ") masih tergolong rata-rata."); }
+
+    const isNational = nation.toLowerCase().includes(p.nationalTarget.toLowerCase());
+    if (isNational) { score += 10; reasons.push("Bonus Proyek Timnas: talenta lokal " + p.nationalTarget + "."); }
+    if (eu === "noneu") { reasons.push("Perhatian Regulasi: memakan kuota Non-EU dari luar liga."); }
+
+    let verdict = "TOLAK / OVERPRICED";
+    let boxBorder = "var(--status-danger)";
+    if (score >= 80 && wage <= p.wageCap) {
+      verdict = isNational ? "PROYEK TIMNAS & LOLOS MONEYBALL" : "LOLOS MONEYBALL";
+      boxBorder = "var(--accent-emerald)";
+    } else if (score >= 55) {
+      verdict = "PERHATIAN / NEGOSIASI ULANG";
+      boxBorder = "var(--core-gold)";
+    }
+
+    document.getElementById("mb-audit-result").innerHTML =
+      '<div class="decision-box" style="border-left-color:' + boxBorder + ';">' +
+      '<strong>Hasil Audit (' + name + '): ' + verdict + ' (Skor: ' + score + '/100)</strong>' +
+      '<ul>' + reasons.map(r => '<li>' + r + '</li>').join("") + '</ul></div>';
+
+    p.shortlist.unshift({ name, age, nation, role, fee, wage, metric, eu, verdict });
+    saveState();
+    renderShortlist();
+  });
+
+  document.getElementById("scouting-file-input").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const imported = parseFM27HtmlTable(evt.target.result, "scouting");
+        const p = getActiveProfile();
+        p.shortlist = imported.concat(p.shortlist);
+        saveState();
+        renderShortlist();
+      } catch (err) {
+        alert("Gagal impor shortlist: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Profile Modal (R-32 Escape handled natively by <dialog>)
+  const dialog = document.getElementById("new-profile-dialog");
+  document.getElementById("btn-open-new-profile").addEventListener("click", () => dialog.showModal());
+  document.getElementById("btn-close-dialog").addEventListener("click", () => dialog.close());
+  document.getElementById("new-profile-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const clubName = document.getElementById("np-club").value.trim();
+    const id = "club_" + Date.now();
+    state.profiles[id] = {
+      id: id,
+      clubName: clubName,
+      league: document.getElementById("np-league").value,
+      tacticName: document.getElementById("np-tactic").value.trim(),
+      tacticNote: "Profil Kustom Universal",
+      formation: "4-2-3-1",
+      wageCap: parseInt(document.getElementById("np-wage").value, 10) || 40000,
+      maxBuyAge: parseInt(document.getElementById("np-age").value, 10) || 23,
+      nationalTarget: document.getElementById("np-nation").value.trim(),
+      squad: [],
+      shortlist: [],
+      shadowMatrix: [],
+      matchLogs: [],
+      checklist: { buyin: false, nextmatch: false, setpieces: false, ability: false }
+    };
+    state.activeId = id;
+    saveState();
+    e.target.reset();
+    dialog.close();
+    renderAll();
+  });
+
+  // Export & Import JSON Backup
+  document.getElementById("btn-export-json").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "fm27_copilot_backup.json";
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById("import-json-input").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const imported = JSON.parse(evt.target.result);
+        if (!imported.profiles || !imported.activeId) throw new Error("Format JSON cadangan tidak valid.");
+        state = imported;
+        saveState();
+        renderAll();
+      } catch (err) {
+        alert("Gagal memulihkan JSON: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Local AI Bridge
+  document.getElementById("btn-copy-context").addEventListener("click", async () => {
+    const text = document.getElementById("ai-context-box").value;
+    const fb = document.getElementById("copy-feedback");
+    try {
+      await navigator.clipboard.writeText(text);
+      fb.textContent = "Tersalin ke clipboard.";
+    } catch (e) {
+      document.getElementById("ai-context-box").select();
+      document.execCommand("copy");
+      fb.textContent = "Tersalin ke clipboard.";
+    }
+    setTimeout(() => { fb.textContent = ""; }, 3000);
+  });
+
+  document.getElementById("btn-ask-local-ai").addEventListener("click", async () => {
+    const endpoint = document.getElementById("ai-endpoint").value.trim();
+    const prompt = document.getElementById("ai-prompt").value.trim();
+    const context = document.getElementById("ai-context-box").value;
+    const out = document.getElementById("local-ai-response");
+
+    if (!prompt) {
+      out.innerHTML = '<div class="state-banner state-error">Tulis pertanyaan terlebih dahulu sebelum mengirim ke AI lokal.</div>';
+      return;
+    }
+
+    out.innerHTML = '<div class="state-banner state-loading">Menghubungi server AI lokal di ' + endpoint + '...</div>';
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          messages: [
+            { role: "system", content: "Anda adalah Asisten Manajer Football Manager 2027 yang disiplin pada data, taktik, dan aturan liga.
+" + context },
+            { role: "user", content: prompt }
+          ],
+          temperature: 0.4
+        })
+      });
+      if (!res.ok) throw new Error("Server merespons dengan status " + res.status);
+      const data = await res.json();
+      const reply = data.choices && data.choices[0] && data.choices[0].message ? data.choices[0].message.content : "Tidak ada jawaban teks dari model.";
+      out.innerHTML = '<div class="decision-box"><strong>Jawaban Asisten Manajer Lokal:</strong><p style="white-space:pre-wrap;margin:8px 0 0;">' + reply + '</p></div>';
+    } catch (err) {
+      out.innerHTML = '<div class="state-banner state-error">Gagal terhubung ke server AI lokal (' + err.message + '). Pastikan LM Studio atau Ollama aktif dan Local Server telah dinyalakan.</div>';
+    }
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
