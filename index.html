@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FM27 Tactical &amp; Moneyball Co-Pilot v2.1 (FM View Exporter Edition)</title>
+<title>FM27 Tactical &amp; Moneyball Co-Pilot v2.2 (Autonomous Scouting Engine)</title>
 <style>
   :root {
     --bg-canvas: #0E131B;
@@ -161,6 +161,7 @@
   .btn:hover { background: var(--core-navy-soft); border-color: var(--border-strong); }
   .btn:active { transform: translateY(1px); }
   .btn-sm { min-height: 36px; padding: 5px 10px; font-size: 0.8rem; }
+  .btn-xs { min-height: 32px; padding: 4px 8px; font-size: 0.76rem; }
   .btn-primary {
     background: var(--core-navy);
     color: #FFFFFF;
@@ -297,7 +298,7 @@
     gap: 4px;
     margin-bottom: 14px;
   }
-  .phase-btn {
+  .phase-btn, .filter-chip {
     border: none;
     background: transparent;
     color: var(--text-secondary);
@@ -307,7 +308,7 @@
     border-radius: var(--radius-sm);
     min-height: 44px;
   }
-  .phase-btn.active {
+  .phase-btn.active, .filter-chip.active {
     background: var(--core-navy);
     color: #FFFFFF;
   }
@@ -399,27 +400,48 @@
 
   .gap-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 14px;
     margin-top: 12px;
   }
   .gap-card {
     background: var(--bg-surface-alt);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
-    padding: 12px 14px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 10px;
   }
   .gap-card-title {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     font-weight: 700;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 8px;
+  }
+  .matchmaker-list {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .matchmaker-item {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 0.81rem;
+  }
+  .matchmaker-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
   }
 
   .state-banner {
@@ -445,6 +467,21 @@
     padding: 10px 14px;
     margin-bottom: 14px;
     font-size: 0.84rem;
+  }
+
+  details.secondary-tool {
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-top: 14px;
+  }
+  details.secondary-tool summary {
+    font-weight: 700;
+    font-size: 0.88rem;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
   }
 
   dialog {
@@ -479,7 +516,7 @@
     <div class="brand-block">
       <div class="club-crest-bar" aria-hidden="true"></div>
       <div>
-        <h1>FM27 Tactical &amp; Moneyball Co-Pilot <span class="tag tag-neutral" style="vertical-align:middle;margin-left:4px;">v2.1</span></h1>
+        <h1>FM27 Tactical &amp; Moneyball Co-Pilot <span class="tag tag-neutral" style="vertical-align:middle;margin-left:4px;">v2.2</span></h1>
         <p class="brand-sub" id="active-club-subtitle">Profil Aktif: Parma Calcio 1913 (Serie A)</p>
       </div>
     </div>
@@ -501,7 +538,7 @@
   <div class="nav-inner" role="tablist">
     <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-warroom" id="tab-warroom">Matchday War Room</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-squad" id="tab-squad">Skuad &amp; Regulasi Liga</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-moneyball" id="tab-moneyball">Audit Moneyball</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-moneyball" id="tab-moneyball">Autonomous Moneyball</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-shadow" id="tab-shadow">Shadow Squad &amp; Kontrak</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-ai" id="tab-ai">Local AI Bridge</button>
   </div>
@@ -525,7 +562,7 @@
       <div class="metric-note" id="kpi-buy-age">Target Beli: Usia &le; 23 thn</div>
     </div>
     <div>
-      <div class="metric-label">Radar Kontrak &amp; Riwayat Impor</div>
+      <div class="metric-label">Radar Kontrak &amp; Pool Scouting</div>
       <div class="metric-value num" id="kpi-contract-alert">0 Pemain</div>
       <div class="metric-note" id="kpi-national-target">Proyek Timnas: Italia | 0 Snapshot</div>
     </div>
@@ -538,7 +575,7 @@
       <div class="cross-link-bar">
         <span id="warroom-squad-bridge">Sinkronisasi Skuad: Memuat status kebugaran &amp; kedalaman lini...</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" id="btn-warroom-to-gap">Cek Celah Posisi</button>
+          <button type="button" class="btn btn-sm" id="btn-warroom-to-gap">Buka Rekomendasi Transfer</button>
           <button type="button" class="btn btn-sm" id="btn-warroom-to-ai">Kirim Konteks ke AI</button>
         </div>
       </div>
@@ -645,7 +682,7 @@
     <div class="panel">
       <div class="identity-motif-bar" aria-hidden="true"></div>
       <h2>Impor Skuad FM27 (Hasil FM View Exporter / F9: .html atau .csv)</h2>
-      <p class="desc">Ekspor daftar pemain di FM27 menggunakan plugin <strong>FM View Exporter</strong> (tekan <strong>F9</strong> di layar skuad atau database), lalu tarik &amp; lepas file <code>.html</code> atau <code>.csv</code> ke sini. Setiap impor otomatis direkam sebagai <em>snapshot</em> perkembangan skuad.</p>
+      <p class="desc">Ekspor daftar pemain di FM27 menggunakan plugin <strong>FM View Exporter</strong> (tekan <strong>F9</strong> di layar skuad), lalu tarik &amp; lepas file <code>.html</code> atau <code>.csv</code> ke sini. Setiap impor otomatis direkam sebagai <em>snapshot</em> perkembangan skuad dan memperbarui rekomendasi transfer secara otomatis.</p>
 
       <div class="dropzone" id="squad-dropzone" tabindex="0" aria-label="Area tarik dan lepas file ekspor skuad FM27">
         <p style="margin:0 0 8px;font-weight:600;">Tarik &amp; Lepas file ekspor skuad FM27 (.html / .csv) ke sini</p>
@@ -680,21 +717,70 @@
     </div>
   </section>
 
-  <!-- TAB 3: MONEYBALL AUDITOR -->
+  <!-- TAB 3: AUTONOMOUS MONEYBALL SCOUTING ENGINE -->
   <section id="panel-moneyball" class="tab-panel" role="tabpanel" aria-labelledby="tab-moneyball">
     <div class="panel">
       <div class="identity-motif-bar" aria-hidden="true"></div>
-      <h2>Positional Gap Analysis (Deteksi Celah Kedalaman Skuad)</h2>
-      <p class="desc">Pemindaian otomatis berdasarkan skuad aktif untuk menemukan lini yang kekurangan pelapis atau bertumpu pada pemain berusia tua, cedera, atau pinjaman. Klik aksi lini untuk langsung memfilter kandidat atau mengecek Shadow Squad.</p>
+      <h2>1. Impor Daftar Scouting / Player Database FM27 (F9: .html atau .csv)</h2>
+      <p class="desc">Tekan <strong>F9</strong> di layar <strong>Player Search / Scouting</strong> atau <strong>Shortlist</strong> FM27 (mendukung tampilan standar maupun atribut lengkap), lalu seret file <code>.csv</code> atau <code>.html</code> ke sini. Mesin otomatis memberi peringkat seluruh pemain dan mencocokkannya dengan celah skuad Anda.</p>
+
+      <div class="dropzone" id="scouting-dropzone" tabindex="0" aria-label="Area tarik dan lepas file ekspor Player Search atau Shortlist FM27">
+        <p style="margin:0 0 8px;font-weight:600;">Tarik &amp; Lepas file ekspor Player Database / Scouting / Shortlist (.html / .csv) ke sini</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <label for="scouting-file-input" class="btn btn-accent" role="button" tabindex="0">Impor Daftar Pemain FM27 (.html / .csv)</label>
+          <input type="file" id="scouting-file-input" accept=".html,.htm,.csv" style="display:none;">
+          <button type="button" class="btn" id="btn-load-parma-targets">Muat Bank Target Moneyball Parma (16 Kandidat)</button>
+        </div>
+      </div>
+      <div id="scouting-import-status" aria-live="polite"></div>
+
+      <details class="secondary-tool">
+        <summary>Panduan Kolom View FM27 (F9) Terbaik untuk Akurasi Skor DWRS Maksimal</summary>
+        <p class="desc" style="margin-top:8px;margin-bottom:6px;">Aplikasi tetap bisa membaca <em>view</em> apa pun dari FM27 (termasuk <em>view</em> ringkas 12 kolom). Namun, jika Anda ingin perhitungan <strong>DWRS Role Fit Score</strong> menghitung atribut fisik/teknis secara mendalam, sertakan kolom berikut di <em>Custom View</em> FM27 sebelum menekan F9:</p>
+        <p style="font-size:0.82rem;color:var(--text-secondary);margin:0;"><code>Unique ID, Name, Age, Nat, Position, Best Role, Ability, Potential, Wage, Transfer Value, Expires, Av Rat, Acc, Pac, Jum, Ant, Dec, Pas, Dri, Fin, Tck, Ref, Han</code></p>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h2>2. Auto-Gap Matchmaker (Rekomendasi Otomatis Penambal Celah Skuad)</h2>
+      <p class="desc">Sistem memindai kedalaman 6 lini skuad Anda, mendeteksi lini yang berstatus <strong>CELAH KRITIS</strong> atau <strong>BUTUH REGENERASI</strong>, lalu otomatis merekomendasikan 3 kandidat terbaik dari pool scouting yang lolos batas gaji dan regulasi liga.</p>
       <div id="gap-analysis-container"></div>
     </div>
 
-    <div class="split-layout">
-      <div class="panel">
-        <h2>Kalkulator Audit Rekrutan &amp; Role Fit Score (0-100)</h2>
-        <p class="desc">Uji kelayakan target transfer sebelum mengajukan tawaran agar terhindar dari pemain mahal bergaji tinggi.</p>
+    <div class="panel">
+      <h2>3. Peringkat Otomatis Pool Kandidat &amp; Shortlist Moneyball</h2>
+      <p class="desc">Seluruh kandidat diurutkan otomatis berdasarkan <strong>Moneyball Score (0-100)</strong> yang menggabungkan kecocokan posisi celah skuad, usia jual-ulang, selisih potensi bintang (upside), kepatuhan Wage Cap, dan bonus proyek Timnas.</p>
 
-        <form id="moneyball-form">
+      <div class="phase-toggle" role="group" aria-label="Filter Otomatis Kandidat Moneyball" id="mb-smart-filters">
+        <button type="button" class="filter-chip active" data-mbfilter="all">Semua Kandidat</button>
+        <button type="button" class="filter-chip" data-mbfilter="critical_gap">Tambal Celah Kritis Skuad</button>
+        <button type="button" class="filter-chip" data-mbfilter="u22_free">Wonderkid U-22 (Gratis Registrasi)</button>
+        <button type="button" class="filter-chip" data-mbfilter="high_upside">High-Upside Flip (PA - CA &ge; 1.0★)</button>
+        <button type="button" class="filter-chip" data-mbfilter="national">Proyek Timnas</button>
+        <button type="button" class="filter-chip" data-mbfilter="shortlisted">Shortlist Pilihan Saya</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="shortlist-filter">Filter Posisi / Nama / Negara / Peran</label>
+          <input type="text" id="shortlist-filter" placeholder="Contoh: DC, ST, WBR, Italia, Megnan...">
+        </div>
+        <div class="field">
+          <label for="mb-sort-select">Urutkan Berdasarkan</label>
+          <select id="mb-sort-select">
+            <option value="score_desc">Skor Moneyball Tertinggi</option>
+            <option value="upside_desc">Potensi Perkembangan (PA - CA) Tertinggi</option>
+            <option value="age_asc">Usia Termuda</option>
+            <option value="wage_asc">Gaji Terendah</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="shortlist-container"></div>
+
+      <details class="secondary-tool">
+        <summary>Alat Tambahan: Uji Manual 1 Pemain Spesifik (Jika Belum Ada di File Ekspor)</summary>
+        <form id="moneyball-form" style="margin-top:12px;">
           <div class="form-grid">
             <div class="field">
               <label for="mb-name">Nama Pemain</label>
@@ -709,13 +795,15 @@
               <input type="text" id="mb-nation" placeholder="Contoh: Prancis / Italia" required>
             </div>
             <div class="field">
-              <label for="mb-role">Peran Target</label>
+              <label for="mb-role">Posisi / Peran Target</label>
               <select id="mb-role">
-                <option value="striker">Striker (NP-xG/90 &ge; 0.45)</option>
-                <option value="creator">AM / Playmaker (xA + Key Passes/90 &ge; 2.2)</option>
-                <option value="wingback">Wing-Back (Crosses/90 &ge; 1.2 &amp; Stamina)</option>
-                <option value="defender">CB / DM (Tackles Won &ge; 80%)</option>
-                <option value="gk">Goalkeeper (xG Prevented &gt; 0)</option>
+                <option value="ST (C)">ST (C) - Striker (CFD / DLF)</option>
+                <option value="D (C)">D (C) - Bek Tengah (BCB / CB)</option>
+                <option value="D (R) / WB">D (R) / WB - Wing-Back Kanan</option>
+                <option value="WB (L)">WB (L) - Wing-Back Kiri</option>
+                <option value="DM">DM - Double Pivot (DLP / DM)</option>
+                <option value="M (C) / AM">M (C) / AM - Playmaker (AP)</option>
+                <option value="GK">GK - Penjaga Gawang (BGK)</option>
               </select>
             </div>
             <div class="field">
@@ -727,8 +815,8 @@
               <input type="number" id="mb-wage" step="500" min="0" value="15000" required>
             </div>
             <div class="field">
-              <label for="mb-metric">Nilai Metrik Utama /90</label>
-              <input type="number" id="mb-metric" step="0.01" value="0.52" required>
+              <label for="mb-metric">Ability / Metrik Utama</label>
+              <input type="number" id="mb-metric" step="0.01" value="3.0" required>
             </div>
             <div class="field">
               <label for="mb-eu">Status Paspor</label>
@@ -738,23 +826,10 @@
               </select>
             </div>
           </div>
-          <button type="submit" class="btn btn-accent">Jalankan Audit Moneyball</button>
+          <button type="submit" class="btn btn-accent">Tambahkan &amp; Hitung Skor</button>
         </form>
-
-        <div id="mb-audit-result" style="margin-top:16px;" aria-live="polite"></div>
-      </div>
-
-      <div class="panel">
-        <h2>Shortlist &amp; Target Tersimpan</h2>
-        <p class="desc">Daftar kandidat hasil audit profil aktif, termasuk impor cepat dari file <code>.html</code> atau <code>.csv</code> hasil ekspor <strong>FM View Exporter</strong> (F9).</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
-          <label for="scouting-file-input" class="btn" role="button" tabindex="0">Impor Shortlist (.html / .csv)</label>
-          <input type="file" id="scouting-file-input" accept=".html,.htm,.csv" style="display:none;">
-          <label for="shortlist-filter" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter Shortlist</label>
-          <input type="text" id="shortlist-filter" placeholder="Filter nama atau peran..." style="min-height:38px;padding:6px 10px;font-size:0.84rem;">
-        </div>
-        <div id="shortlist-container"></div>
-      </div>
+        <div id="mb-audit-result" style="margin-top:12px;" aria-live="polite"></div>
+      </details>
     </div>
   </section>
 
@@ -809,7 +884,7 @@
       <div class="panel">
         <div class="identity-motif-bar" aria-hidden="true"></div>
         <h2>1-Click Context Builder (Untuk AI Lokal / Offline)</h2>
-        <p class="desc">Ringkasan otomatis kondisi skuad, celah posisi, status kontrak/cedera, shortlist, taktik, dan anggaran profil aktif. Salin dan tempel ke LM Studio atau Ollama.</p>
+        <p class="desc">Ringkasan otomatis kondisi skuad, celah posisi, status kontrak/cedera, kandidat teratas Moneyball, taktik, dan anggaran profil aktif. Salin dan tempel ke LM Studio atau Ollama.</p>
         <label for="ai-context-box" style="position:absolute;width:1px;height:1px;overflow:hidden;">Ringkasan Konteks Save Otomatis</label>
         <textarea id="ai-context-box" rows="13" style="width:100%;font-family:monospace;font-size:0.84rem;" readonly></textarea>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
@@ -827,7 +902,7 @@
         </div>
         <div class="field" style="margin-bottom:10px;">
           <label for="ai-prompt">Pertanyaan ke Asisten Manajer Lokal</label>
-          <textarea id="ai-prompt" rows="3" placeholder="Contoh: Berdasarkan celah skuad saya, posisi mana yang paling mendesak dibeli?"></textarea>
+          <textarea id="ai-prompt" rows="3" placeholder="Contoh: Berdasarkan celah skuad dan pool kandidat saya, siapa 3 pemain yang paling mendesak dibeli?"></textarea>
         </div>
         <button type="button" class="btn btn-accent" id="btn-ask-local-ai">Kirim ke AI Lokal</button>
         <div id="local-ai-response" style="margin-top:14px;" aria-live="polite"></div>
@@ -880,7 +955,7 @@
 </dialog>
 
 <footer>
-  <span>FM27 Tactical &amp; Moneyball Co-Pilot v2.1 (100% Offline Single-File)</span>
+  <span>FM27 Tactical &amp; Moneyball Co-Pilot v2.2 (Autonomous Scouting Engine)</span>
   <span>Kompatibel FM View Exporter (F9 .html &amp; .csv) | Ekspor JSON untuk Sinkronisasi Laptop &amp; iPad</span>
 </footer>
 
@@ -888,9 +963,9 @@
 (function() {
   "use strict";
 
-  const STORAGE_KEY = "fm27_copilot_state_v2_1_clean";
+  const STORAGE_KEY = "fm27_copilot_state_v2_2";
   let currentTacticPhase = "both";
-  let activeGapHighlight = "";
+  let activeSmartFilter = "all";
 
   const LEAGUE_RULES = {
     serie_a: { label: "Serie A (25 Senior, U-22 Gratis, 4 HGC, 4 HGN, 2 Non-EU/musim)", maxSenior: 25, uFreeAge: 22, minHGC: 4, minHGN: 4, maxNonEU: 2 },
@@ -986,6 +1061,25 @@
     }
   };
 
+  const CURATED_PARMA_POOL = [
+    { name: "Leonardo Bovio", age: 18, nation: "Italia", pos: "D (C)", role: "BCB / CB", club: "Inter Milan", fee: 3.5, wage: 11000, ability: 2.5, potential: 4.5, eu: "eu", shortlisted: true, reason: "U-22 gratis registrasi, HGN Italia, bek tengah ball-playing proyek jangka panjang." },
+    { name: "Adam Webster", age: 31, nation: "Inggris", pos: "D (C)", role: "CB", club: "Free Agent", fee: 0, wage: 22000, ability: 3.0, potential: 3.0, eu: "noneu", shortlisted: false, reason: "Bebas transfer (£0) untuk menambal kedalaman 3 bek tengah secara instan." },
+    { name: "Bruno Ogbus", age: 20, nation: "Swiss", pos: "D (C)", role: "BCB (Loan-to-Buy)", club: "Freiburg", fee: 0, wage: 8240, ability: 3.0, potential: 4.0, eu: "eu", shortlisted: false, reason: "Pinjaman bergaji murah dengan atletisme tinggi untuk slot BCB kanan." },
+    { name: "Javi Serrano", age: 23, nation: "Spanyol", pos: "DM", role: "DM / DLP", club: "Free Agent", fee: 0, wage: 16000, ability: 3.0, potential: 3.5, eu: "eu", shortlisted: true, reason: "Bebas transfer (£0), paspor EU, langsung menutup krisis cedera lini tengah." },
+    { name: "Matteo Dagasso", age: 22, nation: "Italia", pos: "DM", role: "DM / BBM", club: "Venezia", fee: 2.2, wage: 6110, ability: 2.5, potential: 3.5, eu: "eu", shortlisted: false, reason: "U-22 gratis registrasi Serie A, HGN Italia, gaji sangat rendah." },
+    { name: "Malick Yalcouyé", age: 20, nation: "Mali", pos: "DM", role: "BBM (Loan)", club: "Brighton", fee: 0, wage: 9600, ability: 3.0, potential: 4.5, eu: "noneu", shortlisted: false, reason: "Gelandang box-to-box dinamis dengan potensi berkembang tinggi." },
+    { name: "Pol Fortuny", age: 21, nation: "Spanyol", pos: "M (C) / AM", role: "AP", club: "R. Madrid B", fee: 2.8, wage: 12000, ability: 3.0, potential: 4.5, eu: "eu", shortlisted: true, reason: "U-22 gratis registrasi, suksesor kreatif posisi AMC/AP jika Fabbian tidak permanen." },
+    { name: "Vasilije Kostov", age: 18, nation: "Serbia", pos: "M (C) / AM", role: "AP (Loan)", club: "Crvena zvezda", fee: 0, wage: 1740, ability: 2.5, potential: 4.5, eu: "noneu", shortlisted: false, reason: "Playmaker kreatif U-22 dengan gaji sangat rendah (£1.74K/pekan)." },
+    { name: "Christian Comotto", age: 18, nation: "Italia", pos: "M (C) / AM", role: "CHM / AP (Loan)", club: "AC Milan", fee: 0, wage: 9250, ability: 2.5, potential: 4.0, eu: "eu", shortlisted: false, reason: "Talenta muda Italia serba bisa untuk rotasi gelandang kreatif dan pivot." },
+    { name: "Laciné Megnan", age: 16, nation: "Prancis", pos: "ST (C)", role: "DLF", club: "Montpellier", fee: 3.7, wage: 5000, ability: 2.5, potential: 4.5, eu: "eu", shortlisted: true, reason: "Aset Moneyball utama, paspor EU, akan berstatus HGC Parma pada usia 19 tahun." },
+    { name: "Winsley Boteli", age: 19, nation: "Swiss", pos: "ST (C)", role: "CFD", club: "Sion", fee: 4.5, wage: 14000, ability: 3.0, potential: 4.0, eu: "eu", shortlisted: true, reason: "Upgrade langsung di slot striker CFD kiri dan gratis registrasi U-22." },
+    { name: "Jamal Iddrissou", age: 18, nation: "Italia", pos: "ST (C)", role: "CFD", club: "Inter U23", fee: 4.0, wage: 9500, ability: 2.5, potential: 4.0, eu: "eu", shortlisted: false, reason: "Striker muda Italia 188 cm, tandem ideal untuk proyek Gli Azzurri." },
+    { name: "Matteo Spinaccè", age: 20, nation: "Italia", pos: "ST (C)", role: "DLF / CFD", club: "Inter (Expiring)", fee: 0, wage: 11000, ability: 2.5, potential: 3.5, eu: "eu", shortlisted: false, reason: "Target Bosman/Pre-contract gratis untuk rotasi atau aset jual ulang." },
+    { name: "Emanuele Lulli", age: 18, nation: "Italia", pos: "D (R) / WB", role: "WBR (Loan)", club: "AS Roma", fee: 0, wage: 7780, ability: 2.5, potential: 3.5, eu: "eu", shortlisted: false, reason: "Pelapis muda Italia untuk Sascha Britschgi di sisi kanan 3-4-1-2." },
+    { name: "Alessio Cacciamani", age: 19, nation: "Italia", pos: "WB (L)", role: "WBL (Loan)", club: "Torino", fee: 0, wage: 4620, ability: 2.5, potential: 3.5, eu: "eu", shortlisted: false, reason: "Pelapis muda Italia untuk Emanuele Valeri dengan gaji £4.62K/pekan." },
+    { name: "Alessandro Nunziante", age: 19, nation: "Italia", pos: "GK", role: "BGK", club: "Benevento", fee: 3.2, wage: 8500, ability: 2.5, potential: 4.5, eu: "eu", shortlisted: false, reason: "Kiper wonderkid Italia U-22 untuk regenerasi jangka panjang posisi GK." }
+  ];
+
   const DEFAULT_PROFILES = {
     parma_fm27: {
       id: "parma_fm27",
@@ -1019,11 +1113,7 @@
         { name: "David Romero", age: 23, pos: "ST (C) (CHF)", nation: "Argentina", hg: "Non-EU", wage: 12000, contract: "2031", value: "£4M", avRat: "3.0★ / 4.0★", roleFit: 78, status: "Rotasi" },
         { name: "Pontus Almqvist", age: 27, pos: "AM (R) (W)", nation: "Swedia", hg: "Non-HG", wage: 18000, contract: "2027", value: "£2M", avRat: "3.0★ / 3.0★", roleFit: 74, status: "Daftar Jual" }
       ],
-      shortlist: [
-        { name: "Laciné Megnan", age: 19, nation: "Prancis", role: "Striker", fee: 3.7, wage: 12000, metric: 0.54, roleFit: 84, eu: "eu", verdict: "LOLOS MONEYBALL" },
-        { name: "Winsley Boteli", age: 20, nation: "Swiss", role: "Striker", fee: 4.5, wage: 15000, metric: 0.49, roleFit: 80, eu: "eu", verdict: "LOLOS MONEYBALL" },
-        { name: "Leonardo Bovio", age: 18, nation: "Italia", role: "CB / DM", fee: 3.5, wage: 11000, metric: 0.82, roleFit: 82, eu: "eu", verdict: "PROYEK TIMNAS & LOLOS MONEYBALL" }
-      ],
+      scoutingPool: JSON.parse(JSON.stringify(CURATED_PARMA_POOL)),
       shadowMatrix: [
         { slot: "GK", starter: "Edoardo Corvi (25)", successor: "Giovanni Daffara (21)", loanFarm: "Gianluca Astaldi (Casa Pia / Loan)" },
         { slot: "DC (Kanan)", starter: "Enrico Delprato (26)", successor: "Karlo Pajsar (18)", loanFarm: "Nicolas Trabucchi (Loan)" },
@@ -1040,9 +1130,46 @@
     }
   };
 
+  function parseNumericAttr(val) {
+    if (typeof val === "number") return isNaN(val) ? 0 : val;
+    const s = String(val || "").trim();
+    if (!s) return 0;
+    const rangeMatch = s.match(/(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)/);
+    if (rangeMatch) {
+      return (parseFloat(rangeMatch[1]) + parseFloat(rangeMatch[2])) / 2;
+    }
+    const num = parseFloat(s.replace(",", "."));
+    return isNaN(num) ? 0 : num;
+  }
+
   function computeRoleFitScore(pl) {
+    if (pl && pl.attrs && Object.keys(pl.attrs).length > 0) {
+      const a = pl.attrs;
+      const pace = parseNumericAttr(a.pac || a.pace);
+      const acc = parseNumericAttr(a.acc || a.acceleration);
+      const ant = parseNumericAttr(a.ant || a.anticipation);
+      const dec = parseNumericAttr(a.dec || a.decisions);
+      const jum = parseNumericAttr(a.jum || a["jumping reach"]);
+      const pas = parseNumericAttr(a.pas || a.passing);
+      const dri = parseNumericAttr(a.dri || a.dribbling);
+      const fin = parseNumericAttr(a.fin || a.finishing);
+      const tck = parseNumericAttr(a.tck || a.tackling);
+      const ref = parseNumericAttr(a.ref || a.reflexes);
+      const han = parseNumericAttr(a.han || a.handling);
+
+      const validVals = [pace, acc, ant, dec, jum, pas, dri, fin, tck, ref, han].filter(v => v > 0);
+      if (validVals.length >= 3) {
+        const metaAvg = [pace, acc, ant, dec].filter(v => v > 0);
+        const metaScore = metaAvg.length ? (metaAvg.reduce((x, y) => x + y, 0) / metaAvg.length) : 11;
+        const allScore = validVals.reduce((x, y) => x + y, 0) / validVals.length;
+        const blended20 = metaScore * 0.6 + allScore * 0.4;
+        const dwrs = Math.round(32 + (blended20 / 20) * 66);
+        return Math.max(35, Math.min(99, dwrs));
+      }
+    }
+
     if (typeof pl.roleFit === "number" && !isNaN(pl.roleFit)) return Math.max(0, Math.min(100, Math.round(pl.roleFit)));
-    const rawStr = String(pl.avRat || "0").replace(",", ".");
+    const rawStr = String(pl.avRat || pl.ability || "0").replace(",", ".");
     const starMatch = rawStr.match(/([0-5](?:\.[0-9])?)\s*★/);
     const ratingVal = starMatch ? parseFloat(starMatch[1]) : parseFloat(rawStr);
     let base = 64;
@@ -1059,6 +1186,85 @@
     return Math.max(35, Math.min(98, Math.round(base)));
   }
 
+  function detectLineKeys(posString) {
+    const s = String(posString || "");
+    const keys = [];
+    if (/(^|\W)gk(\W|$)/i.test(s)) keys.push("GK");
+    if (/d\s*\([^)]*c[^)]*\)|(^|\W)dc(\W|$)|bcb|ncb|ocb|\bcb\b/i.test(s)) keys.push("DC");
+    if (/(^|\W)wb(\W|$)|d\s*\([^)]*[rl][^)]*\)|(^|\W)dr(\W|$)|(^|\W)dl(\W|$)|awb|ifb/i.test(s)) keys.push("WB");
+    if (/(^|\W)dm(\W|$)|dlp|hb/i.test(s)) keys.push("DM");
+    if (/m\s*\([^)]*[crl][^)]*\)|(^|\W)am(\W|$)|(^|\W)mc(\W|$)|chm|wcm|\bap\b/i.test(s)) keys.push("AM");
+    if (/(^|\W)st(\W|$)|chf|\btf\b|cfd|dlf/i.test(s)) keys.push("ST");
+    return keys;
+  }
+
+  function evaluateMoneyballCandidate(cand, profile, criticalLineKeys) {
+    const rule = LEAGUE_RULES[profile.league] || LEAGUE_RULES.custom;
+    const age = parseInt(cand.age, 10) || 22;
+    const wage = Number(cand.wage) || 0;
+    const ability = parseFloat(cand.ability) || 2.5;
+    const potential = parseFloat(cand.potential) || ability;
+    const upside = Math.max(0, potential - ability);
+    const baseFit = computeRoleFitScore({
+      age: age,
+      avRat: ability,
+      attrs: cand.attrs
+    });
+
+    const lineKeys = detectLineKeys((cand.pos || "") + " " + (cand.role || ""));
+    const fillsCriticalGap = lineKeys.some(k => criticalLineKeys.has(k));
+    const isU22Free = age <= rule.uFreeAge;
+    const isNational = String(cand.nation || "").toLowerCase().includes(String(profile.nationalTarget || "").toLowerCase());
+    const withinWage = wage <= Number(profile.wageCap);
+    const isNonEU = String(cand.eu || "").toLowerCase() === "noneu";
+
+    let score = Math.round(baseFit * 0.55);
+    if (fillsCriticalGap) score += 16;
+    if (isU22Free) score += 10;
+    else if (age <= Number(profile.maxBuyAge)) score += 6;
+    if (upside >= 1.5) score += 12;
+    else if (upside >= 1.0) score += 8;
+    else if (upside >= 0.5) score += 4;
+    if (withinWage) score += 7;
+    else score -= 18;
+    if (isNational) score += 5;
+
+    score = Math.max(20, Math.min(99, score));
+
+    const tags = [];
+    if (fillsCriticalGap) tags.push("Tambal Celah");
+    if (isU22Free) tags.push("U-" + rule.uFreeAge + " Gratis");
+    if (upside >= 1.0) tags.push("+" + upside.toFixed(1) + "★ Upside");
+    if (isNational) tags.push(profile.nationalTarget);
+    if (isNonEU) tags.push("Non-EU");
+
+    let verdict = "PANTAU";
+    let badgeClass = "tag-warn";
+    if (!withinWage) {
+      verdict = "LEWAT WAGE CAP";
+      badgeClass = "tag-fail";
+    } else if (score >= 80) {
+      verdict = "REKOMENDASI UTAMA";
+      badgeClass = "tag-pass";
+    } else if (score >= 70) {
+      verdict = "LAYAK REKRUT";
+      badgeClass = "tag-pass";
+    }
+
+    return {
+      score,
+      upside,
+      fillsCriticalGap,
+      isU22Free,
+      isNational,
+      withinWage,
+      lineKeys,
+      tags,
+      verdict,
+      badgeClass
+    };
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1068,7 +1274,9 @@
       Object.values(parsed.profiles).forEach(p => {
         if (!Array.isArray(p.snapshots)) p.snapshots = [];
         if (!Array.isArray(p.shadowMatrix)) p.shadowMatrix = [];
-        if (!Array.isArray(p.shortlist)) p.shortlist = [];
+        if (!Array.isArray(p.scoutingPool)) {
+          p.scoutingPool = Array.isArray(p.shortlist) ? p.shortlist : [];
+        }
         if (!Array.isArray(p.matchLogs)) p.matchLogs = [];
         if (Array.isArray(p.squad)) {
           p.squad.forEach(pl => { if (typeof pl.roleFit !== "number") pl.roleFit = computeRoleFitScore(pl); });
@@ -1117,6 +1325,40 @@
     });
   }
 
+  function analyzeSquadGaps(squad) {
+    const getFullPos = p => String(p.pos || "");
+    const lines = [
+      { key: "GK", label: "Penjaga Gawang (GK)", filterTerm: "GK", match: p => /(^|\W)gk(\W|$)/i.test(getFullPos(p)), minCount: 2 },
+      { key: "DC", label: "Bek Tengah (D (C) / DC)", filterTerm: "D (C)", match: p => /d\s*\([^)]*c[^)]*\)|(^|\W)dc(\W|$)/i.test(getFullPos(p)), minCount: 4 },
+      { key: "WB", label: "Wing-Back / Bek Sayap (D(R/L) / WB)", filterTerm: "WB", match: p => /(^|\W)wb(\W|$)|d\s*\([^)]*[rl][^)]*\)|(^|\W)dr(\W|$)|(^|\W)dl(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", filterTerm: "DM", match: p => /(^|\W)dm(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "AM", label: "Gelandang Kreatif / Sayap (M(C) / AM)", filterTerm: "AM", match: p => /m\s*\([^)]*[crl][^)]*\)|(^|\W)am(\W|$)|(^|\W)mc(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "ST", label: "Penyerang (ST (C) / ST)", filterTerm: "ST", match: p => /(^|\W)st(\W|$)/i.test(getFullPos(p)), minCount: 3 }
+    ];
+
+    return lines.map(line => {
+      const players = squad.filter(line.match);
+      const count = players.length;
+      const avgAge = count ? (players.reduce((s, x) => s + (Number(x.age) || 23), 0) / count).toFixed(1) : "-";
+      const loanOrInj = players.filter(x => /pinjaman|cedera|loa|inj/i.test(String(x.status) + " " + String(x.contract))).length;
+      const available = count - loanOrInj;
+      let status = "AMAN";
+      let tagClass = "tag-pass";
+      let note = count + " pemain (rata-rata usia " + avgAge + " thn). Kedalaman memadai.";
+
+      if (available < line.minCount) {
+        status = "CELAH KRITIS";
+        tagClass = "tag-fail";
+        note = "Hanya " + available + " pemain siap pakai (ideal minimal " + line.minCount + ").";
+      } else if (Number(avgAge) >= 27.5 || loanOrInj > 0) {
+        status = "BUTUH REGENERASI";
+        tagClass = "tag-warn";
+        note = count + " pemain (" + loanOrInj + " pinjaman/cedera, rata-rata usia " + avgAge + " thn).";
+      }
+      return { key: line.key, filterTerm: line.filterTerm, label: line.label, status, tagClass, note, available, minCount: line.minCount };
+    });
+  }
+
   function renderKPIs() {
     const p = getActiveProfile();
     const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
@@ -1136,14 +1378,14 @@
       String(pl.contract).toLowerCase().includes("kritis") ||
       /pinjaman|daftar jual|cedera|loa|lst|inj/i.test(String(pl.status) + " " + String(pl.contract))
     );
-    const snapCount = (p.snapshots || []).length;
-    document.getElementById("kpi-contract-alert").textContent = criticalContracts.length + " Pemain";
-    document.getElementById("kpi-national-target").textContent = "Proyek Timnas: " + p.nationalTarget + " | " + snapCount + " Snapshot";
+    const poolCount = (p.scoutingPool || []).length;
+    document.getElementById("kpi-contract-alert").textContent = criticalContracts.length + " Radar | " + poolCount + " Pool";
+    document.getElementById("kpi-national-target").textContent = "Proyek Timnas: " + p.nationalTarget + " | " + (p.snapshots || []).length + " Snapshot";
 
     const injuredCount = p.squad.filter(pl => /cedera|inj/i.test(String(pl.status) + " " + String(pl.contract))).length;
     const gaps = analyzeSquadGaps(p.squad).filter(g => g.status !== "AMAN").length;
     document.getElementById("warroom-squad-bridge").textContent =
-      "Sinkronisasi Skuad (" + p.squad.length + " pemain): " + injuredCount + " cedera aktif, " + criticalContracts.length + " item radar kontrak/pinjaman, " + gaps + " lini butuh perhatian.";
+      "Sinkronisasi Skuad (" + p.squad.length + " pemain): " + injuredCount + " cedera aktif, " + gaps + " lini butuh rekrutan, " + poolCount + " kandidat siap dianalisis di Moneyball.";
   }
 
   function renderDecisionTree() {
@@ -1247,38 +1489,29 @@
     container.innerHTML = "<table><thead><tr><th>Nama</th><th>Usia</th><th>Posisi / Role</th><th>Role Fit</th><th>Negara</th><th>Status HG</th><th>Gaji/Pekan</th><th>Kontrak &amp; Status</th><th>Rating</th></tr></thead><tbody>" + rows + "</tbody></table>";
   }
 
-  function analyzeSquadGaps(squad) {
-    const getFullPos = p => String(p.pos || "");
-    const lines = [
-      { key: "GK", label: "Penjaga Gawang (GK)", shortlistKey: "gk", match: p => /(^|\W)gk(\W|$)/i.test(getFullPos(p)), minCount: 2 },
-      { key: "DC", label: "Bek Tengah (D (C) / DC)", shortlistKey: "cb", match: p => /d\s*\([^)]*c[^)]*\)|(^|\W)dc(\W|$)/i.test(getFullPos(p)), minCount: 4 },
-      { key: "WB", label: "Wing-Back / Bek Sayap (D(R/L) / WB)", shortlistKey: "wb", match: p => /(^|\W)wb(\W|$)|d\s*\([^)]*[rl][^)]*\)|(^|\W)dr(\W|$)|(^|\W)dl(\W|$)/i.test(getFullPos(p)), minCount: 3 },
-      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", shortlistKey: "dm", match: p => /(^|\W)dm(\W|$)/i.test(getFullPos(p)), minCount: 3 },
-      { key: "AM", label: "Gelandang Kreatif / Sayap (M(C) / AM)", shortlistKey: "am", match: p => /m\s*\([^)]*[crl][^)]*\)|(^|\W)am(\W|$)|(^|\W)mc(\W|$)/i.test(getFullPos(p)), minCount: 3 },
-      { key: "ST", label: "Penyerang (ST (C) / ST)", shortlistKey: "striker", match: p => /(^|\W)st(\W|$)/i.test(getFullPos(p)), minCount: 3 }
-    ];
-
-    return lines.map(line => {
-      const players = squad.filter(line.match);
-      const count = players.length;
-      const avgAge = count ? (players.reduce((s, x) => s + (Number(x.age) || 23), 0) / count).toFixed(1) : "-";
-      const loanOrInj = players.filter(x => /pinjaman|cedera|loa|inj/i.test(String(x.status) + " " + String(x.contract))).length;
-      const available = count - loanOrInj;
-      let status = "AMAN";
-      let tagClass = "tag-pass";
-      let note = count + " pemain (rata-rata usia " + avgAge + " thn). Kedalaman memadai.";
-
-      if (available < line.minCount) {
-        status = "CELAH KRITIS";
-        tagClass = "tag-fail";
-        note = "Hanya " + available + " pemain siap pakai (ideal minimal " + line.minCount + "). Prioritas target rekrutan.";
-      } else if (Number(avgAge) >= 27.5 || loanOrInj > 0) {
-        status = "BUTUH REGENERASI";
-        tagClass = "tag-warn";
-        note = count + " pemain (" + loanOrInj + " pinjaman/cedera, usia rata-rata " + avgAge + " thn). Siapkan suksesor.";
-      }
-      return { key: line.key, shortlistKey: line.shortlistKey, label: line.label, status, tagClass, note };
-    });
+  function promotePoolCandidateToSquad(poolIndex) {
+    const p = getActiveProfile();
+    const item = (p.scoutingPool || [])[poolIndex];
+    if (!item) return;
+    const exists = p.squad.some(x => x.name.toLowerCase() === item.name.toLowerCase());
+    if (!exists) {
+      p.squad.push({
+        name: item.name,
+        age: item.age,
+        pos: item.role ? (item.pos + " (" + item.role + ")") : item.pos,
+        nation: item.nation || "Target",
+        hg: String(item.eu).toLowerCase() === "noneu" ? "Non-EU" : (String(item.nation).toLowerCase() === "italia" ? "HGN" : "Non-HG"),
+        wage: Number(item.wage) || 0,
+        contract: "Baru Direkrut",
+        value: item.fee ? ("£" + item.fee + "M") : "Free",
+        avRat: (Number(item.ability) || 3.0).toFixed(1) + "★ / " + (Number(item.potential) || 3.5).toFixed(1) + "★",
+        roleFit: computeRoleFitScore({ age: item.age, avRat: item.ability, attrs: item.attrs }),
+        status: "Inti"
+      });
+    }
+    saveState();
+    renderAll();
+    switchTab("panel-squad");
   }
 
   function renderGapAnalysis() {
@@ -1288,21 +1521,74 @@
       container.innerHTML = '<div class="state-banner state-empty">Impor data skuad terlebih dahulu untuk menjalankan pemindaian celah posisi otomatis.</div>';
       return;
     }
+
     const gaps = analyzeSquadGaps(p.squad);
-    container.innerHTML = '<div class="gap-grid">' + gaps.map(g =>
-      '<div class="gap-card">' +
-      '<div><div class="gap-card-title"><span>' + g.label + '</span><span class="tag ' + g.tagClass + '">' + g.status + '</span></div>' +
-      '<div class="metric-note" style="color:var(--text-secondary);margin-top:6px;">' + g.note + '</div></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<button type="button" class="btn btn-sm gap-filter-btn" data-filter-term="' + g.shortlistKey + '">Filter Shortlist</button>' +
-      '<button type="button" class="btn btn-sm gap-shadow-btn">Cek Shadow Squad</button>' +
-      '</div></div>'
-    ).join("") + '</div>';
+    const criticalKeys = new Set(gaps.filter(g => g.status !== "AMAN").map(g => g.key));
+    const squadNames = new Set(p.squad.map(x => x.name.toLowerCase()));
+
+    const enrichedPool = (p.scoutingPool || []).map((cand, idx) => ({
+      cand,
+      idx,
+      evalData: evaluateMoneyballCandidate(cand, p, criticalKeys)
+    }));
+
+    container.innerHTML = '<div class="gap-grid">' + gaps.map(g => {
+      const matches = enrichedPool
+        .filter(x => !squadNames.has(x.cand.name.toLowerCase()) && x.evalData.lineKeys.includes(g.key) && x.evalData.withinWage)
+        .sort((a, b) => b.evalData.score - a.evalData.score)
+        .slice(0, 3);
+
+      let recsHtml = "";
+      if (matches.length === 0) {
+        recsHtml = '<div class="metric-note">Belum ada kandidat di pool untuk posisi ' + g.key + '. Impor daftar Player Search FM27 (F9) di atas.</div>';
+      } else {
+        recsHtml = '<div class="matchmaker-list">' + matches.map(m => {
+          const feeLabel = Number(m.cand.fee) > 0 ? ("£" + m.cand.fee + "M") : "£0 / Loan";
+          const wageLabel = Number(m.cand.wage) > 0 ? ("£" + Number(m.cand.wage).toLocaleString("en-US") + "/w") : "Gaji N/A";
+          return '<div class="matchmaker-item">' +
+            '<div class="matchmaker-head"><span>' + m.cand.name + ' (' + m.cand.age + ')</span><span class="tag tag-pass num">Skor ' + m.evalData.score + '</span></div>' +
+            '<div class="metric-note" style="color:var(--text-secondary);margin-top:2px;">' + (m.cand.pos || "") + ' ' + (m.cand.role ? '(' + m.cand.role + ')' : '') + ' | ' + feeLabel + ' | ' + wageLabel + '</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">' +
+            '<button type="button" class="btn btn-xs btn-primary mm-recruit-btn" data-pool-idx="' + m.idx + '">Rekrut ke Skuad</button>' +
+            '<button type="button" class="btn btn-xs mm-shortlist-btn" data-pool-idx="' + m.idx + '">' + (m.cand.shortlisted ? 'Di Shortlist' : '+ Shortlist') + '</button>' +
+            '</div></div>';
+        }).join("") + '</div>';
+      }
+
+      return '<div class="gap-card">' +
+        '<div><div class="gap-card-title"><span>' + g.label + '</span><span class="tag ' + g.tagClass + '">' + g.status + '</span></div>' +
+        '<div class="metric-note" style="color:var(--text-secondary);margin-top:4px;">' + g.note + '</div></div>' +
+        recsHtml +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+        '<button type="button" class="btn btn-xs gap-filter-btn" data-filter-term="' + g.filterTerm + '">Lihat Semua di Tabel</button>' +
+        '<button type="button" class="btn btn-xs gap-shadow-btn">Cek Shadow Squad</button>' +
+        '</div></div>';
+    }).join("") + '</div>';
+
+    container.querySelectorAll(".mm-recruit-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        promotePoolCandidateToSquad(parseInt(btn.getAttribute("data-pool-idx"), 10));
+      });
+    });
+
+    container.querySelectorAll(".mm-shortlist-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-pool-idx"), 10);
+        const prof = getActiveProfile();
+        if (prof.scoutingPool && prof.scoutingPool[idx]) {
+          prof.scoutingPool[idx].shortlisted = !prof.scoutingPool[idx].shortlisted;
+          saveState();
+          renderMoneyballSection();
+          renderAIContext();
+        }
+      });
+    });
 
     container.querySelectorAll(".gap-filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const term = btn.getAttribute("data-filter-term") || "";
-        activeGapHighlight = term;
+        activeSmartFilter = "all";
+        document.querySelectorAll("#mb-smart-filters .filter-chip").forEach(c => c.classList.toggle("active", c.getAttribute("data-mbfilter") === "all"));
         document.getElementById("shortlist-filter").value = term;
         renderShortlist();
         document.getElementById("shortlist-container").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1310,73 +1596,113 @@
     });
 
     container.querySelectorAll(".gap-shadow-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        switchTab("panel-shadow");
-      });
+      btn.addEventListener("click", () => switchTab("panel-shadow"));
     });
   }
 
   function renderShortlist() {
     const p = getActiveProfile();
     const container = document.getElementById("shortlist-container");
+    const pool = p.scoutingPool || [];
+    if (pool.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty">Pool kandidat masih kosong. Impor file ekspor Player Search / Shortlist FM27 (.html / .csv) di bagian atas atau muat Bank Target Moneyball.</div>';
+      return;
+    }
+
+    const gaps = analyzeSquadGaps(p.squad || []);
+    const criticalKeys = new Set(gaps.filter(g => g.status !== "AMAN").map(g => g.key));
     const filterText = (document.getElementById("shortlist-filter").value || "").trim().toLowerCase();
-    const list = (p.shortlist || []).filter(s =>
-      !filterText ||
-      String(s.name).toLowerCase().includes(filterText) ||
-      String(s.role).toLowerCase().includes(filterText) ||
-      String(s.nation).toLowerCase().includes(filterText)
-    );
+    const sortMode = document.getElementById("mb-sort-select").value;
 
-    if (!p.shortlist || p.shortlist.length === 0) {
-      container.innerHTML = '<div class="state-banner state-empty">Belum ada kandidat di shortlist profil ini. Jalankan Audit Moneyball atau impor file FM View Exporter (.html / .csv).</div>';
+    let items = pool.map((cand, idx) => ({
+      cand,
+      idx,
+      evalData: evaluateMoneyballCandidate(cand, p, criticalKeys)
+    }));
+
+    if (activeSmartFilter === "critical_gap") {
+      items = items.filter(x => x.evalData.fillsCriticalGap);
+    } else if (activeSmartFilter === "u22_free") {
+      items = items.filter(x => x.evalData.isU22Free);
+    } else if (activeSmartFilter === "high_upside") {
+      items = items.filter(x => x.evalData.upside >= 1.0);
+    } else if (activeSmartFilter === "national") {
+      items = items.filter(x => x.evalData.isNational);
+    } else if (activeSmartFilter === "shortlisted") {
+      items = items.filter(x => Boolean(x.cand.shortlisted));
+    }
+
+    if (filterText) {
+      items = items.filter(x =>
+        String(x.cand.name).toLowerCase().includes(filterText) ||
+        String(x.cand.pos || "").toLowerCase().includes(filterText) ||
+        String(x.cand.role || "").toLowerCase().includes(filterText) ||
+        String(x.cand.nation || "").toLowerCase().includes(filterText) ||
+        String(x.cand.club || "").toLowerCase().includes(filterText)
+      );
+    }
+
+    items.sort((a, b) => {
+      if (sortMode === "upside_desc") return b.evalData.upside - a.evalData.upside;
+      if (sortMode === "age_asc") return (Number(a.cand.age) || 99) - (Number(b.cand.age) || 99);
+      if (sortMode === "wage_asc") return (Number(a.cand.wage) || 0) - (Number(b.cand.wage) || 0);
+      return b.evalData.score - a.evalData.score;
+    });
+
+    if (items.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty">Tidak ada kandidat yang cocok dengan kombinasi filter saat ini. Klik "Semua Kandidat" atau kosongkan kotak pencarian.</div>';
       return;
     }
-    if (list.length === 0) {
-      container.innerHTML = '<div class="state-banner state-empty">Tidak ada kandidat shortlist yang cocok dengan filter "' + filterText + '".</div>';
-      return;
-    }
 
-    const rows = list.map((s, idx) => {
-      const tagClass = s.verdict.includes("LOLOS") || s.verdict.includes("PROYEK") ? "tag-pass" : (s.verdict.includes("PERHATIAN") ? "tag-warn" : "tag-fail");
-      const fit = typeof s.roleFit === "number" ? s.roleFit : computeRoleFitScore({ age: s.age, avRat: s.metric });
-      const isMatch = activeGapHighlight && (String(s.role).toLowerCase().includes(activeGapHighlight) || String(s.name).toLowerCase().includes(activeGapHighlight));
-      return "<tr class='" + (isMatch ? "highlighted-row" : "") + "'>" +
-        "<td><strong>" + s.name + "</strong> (" + s.age + ")</td>" +
-        "<td>" + s.role + "</td>" +
-        "<td class='num'><span class='tag tag-neutral'>" + fit + "</span></td>" +
-        "<td class='num'>£" + s.fee + "M</td>" +
-        "<td class='num'>£" + Number(s.wage).toLocaleString("en-US") + "</td>" +
-        "<td><span class='tag " + tagClass + "'>" + s.verdict + "</span></td>" +
-        "<td><button type='button' class='btn btn-sm promote-shortlist-btn' data-idx='" + idx + "'>Masuk Skuad</button></td>" +
+    const rows = items.slice(0, 100).map(item => {
+      const c = item.cand;
+      const ev = item.evalData;
+      const abilStr = Number(c.ability) > 0 ? Number(c.ability).toFixed(1) + "★" : "-";
+      const potStr = Number(c.potential) > 0 ? Number(c.potential).toFixed(1) + "★" : "-";
+      const feeStr = Number(c.fee) > 0 ? "£" + c.fee + "M" : "£0 / Loan";
+      const wageStr = Number(c.wage) > 0 ? "£" + Number(c.wage).toLocaleString("en-US") : "-";
+      const tagsHtml = ev.tags.map(t => '<span class="tag tag-neutral" style="margin-right:3px;">' + t + '</span>').join("");
+
+      return "<tr class='" + (c.shortlisted ? "highlighted-row" : "") + "'>" +
+        "<td><strong>" + c.name + "</strong><div class='metric-note'>" + (c.club || c.nation || "") + "</div></td>" +
+        "<td class='num'>" + c.age + "</td>" +
+        "<td>" + (c.pos || "-") + (c.role ? " (" + c.role + ")" : "") + "</td>" +
+        "<td class='num'>" + abilStr + " / " + potStr + "</td>" +
+        "<td class='num'><span class='tag " + ev.badgeClass + "'>" + ev.score + " / 100</span></td>" +
+        "<td class='num'>" + feeStr + " / " + wageStr + "</td>" +
+        "<td>" + (tagsHtml || "-") + "<div class='metric-note' style='white-space:normal;max-width:260px;'>" + (c.reason || "") + "</div></td>" +
+        "<td><div style='display:flex;gap:4px;'>" +
+        "<button type='button' class='btn btn-xs toggle-sl-btn' data-pool-idx='" + item.idx + "'>" + (c.shortlisted ? "★ Shortlist" : "+ Shortlist") + "</button>" +
+        "<button type='button' class='btn btn-xs btn-primary promote-pool-btn' data-pool-idx='" + item.idx + "'>Masuk Skuad</button>" +
+        "</div></td>" +
         "</tr>";
     }).join("");
 
-    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Peran</th><th>Role Fit</th><th>Harga</th><th>Gaji</th><th>Keputusan</th><th>Aksi</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Usia</th><th>Posisi / Role</th><th>CA / PA</th><th>Skor Moneyball</th><th>Biaya / Gaji</th><th>Kecocokan &amp; Alasan</th><th>Aksi</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
 
-    container.querySelectorAll(".promote-shortlist-btn").forEach(btn => {
+    container.querySelectorAll(".toggle-sl-btn").forEach(btn => {
       btn.addEventListener("click", () => {
-        const idx = parseInt(btn.getAttribute("data-idx"), 10);
-        const item = list[idx];
-        if (!item) return;
+        const idx = parseInt(btn.getAttribute("data-pool-idx"), 10);
         const prof = getActiveProfile();
-        prof.squad.push({
-          name: item.name,
-          age: item.age,
-          pos: item.role,
-          nation: item.nation || "Target",
-          hg: item.eu === "noneu" ? "Non-EU" : "Non-HG",
-          wage: Number(item.wage) || 0,
-          contract: "Baru Direkrut",
-          value: item.fee ? ("£" + item.fee + "M") : "-",
-          avRat: String(item.metric || "-"),
-          roleFit: item.roleFit || 75,
-          status: "Inti"
-        });
-        saveState();
-        renderAll();
-        switchTab("panel-squad");
+        if (prof.scoutingPool && prof.scoutingPool[idx]) {
+          prof.scoutingPool[idx].shortlisted = !prof.scoutingPool[idx].shortlisted;
+          saveState();
+          renderShortlist();
+          renderAIContext();
+        }
       });
     });
+
+    container.querySelectorAll(".promote-pool-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        promotePoolCandidateToSquad(parseInt(btn.getAttribute("data-pool-idx"), 10));
+      });
+    });
+  }
+
+  function renderMoneyballSection() {
+    renderGapAnalysis();
+    renderShortlist();
   }
 
   function renderShadowControls() {
@@ -1453,12 +1779,19 @@
   function renderAIContext() {
     const p = getActiveProfile();
     const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
-    const gaps = p.squad.length ? analyzeSquadGaps(p.squad).filter(g => g.status !== "AMAN").map(g => g.label + " (" + g.status + ")").join(", ") : "Belum dianalisis";
+    const gapsObj = p.squad.length ? analyzeSquadGaps(p.squad) : [];
+    const gaps = gapsObj.filter(g => g.status !== "AMAN").map(g => g.label + " (" + g.status + ")").join(", ");
+    const criticalKeys = new Set(gapsObj.filter(g => g.status !== "AMAN").map(g => g.key));
     const radarNames = p.squad.filter(pl =>
       String(pl.contract).includes("2027") ||
       /pinjaman|daftar jual|cedera|loa|lst|inj/i.test(String(pl.status) + " " + String(pl.contract))
     ).map(pl => pl.name + " [" + pl.status + "]").join(", ");
-    const topShortlist = (p.shortlist || []).slice(0, 4).map(s => s.name + " (" + s.role + ", fit " + (s.roleFit || "-") + ")").join(", ");
+
+    const topPool = (p.scoutingPool || [])
+      .map(c => ({ c, ev: evaluateMoneyballCandidate(c, p, criticalKeys) }))
+      .sort((a, b) => b.ev.score - a.ev.score)
+      .slice(0, 5)
+      .map(x => x.c.name + " (" + x.c.pos + ", usia " + x.c.age + ", skor " + x.ev.score + ")").join(", ");
 
     const summary = [
       "=== KONTEKS SAVE FM27 ===",
@@ -1470,7 +1803,7 @@
       "Jumlah Skuad Terdaftar: " + p.squad.length + " pemain",
       "Celah Skuad Terdeteksi (Gap Analysis): " + (gaps || "Semua lini seimbang"),
       "Radar Kontrak / Cedera / Pinjaman: " + (radarNames || "Tidak ada catatan kritis"),
-      "Shortlist Terpantau: " + (topShortlist || "Kosong"),
+      "Top 5 Kandidat Moneyball Teratas: " + (topPool || "Kosong"),
       "Ringkasan 5 Laga Terakhir: " + (p.matchLogs.length ? p.matchLogs.slice(-5).map(m => m.opponent + " " + m.score + " (xG " + m.xg + ")").join("; ") : "Belum ada catatan laga"),
       "Berikan saran taktis (In/Out of Possession) atau rekomendasi transfer yang patuh pada regulasi dan batas gaji di atas."
     ].join("\n");
@@ -1485,16 +1818,13 @@
     renderMatchLogs();
     renderChecklist();
     renderSquad();
-    renderGapAnalysis();
-    renderShortlist();
+    renderMoneyballSection();
     renderShadowAndContracts();
     renderAIContext();
   }
 
   function parseCsvRows(csvText) {
-    const lines = csvText.replace(/^﻿/, "").split(/
-?
-/).filter(l => l.trim().length > 0);
+    const lines = csvText.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim().length > 0);
     if (lines.length < 2) return [];
     const delimiter = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
     return lines.map(line => {
@@ -1516,6 +1846,17 @@
       cells.push(cur.trim());
       return cells;
     });
+  }
+
+  function extractAttributeMap(headers, cells) {
+    const attrKeys = ["acc", "pac", "jum", "ant", "dec", "pas", "dri", "fin", "tck", "ref", "han", "sta", "str", "vis", "cmp", "pos", "mar"];
+    const attrs = {};
+    headers.forEach((h, i) => {
+      if (attrKeys.includes(h) && cells[i]) {
+        attrs[h] = cells[i];
+      }
+    });
+    return attrs;
   }
 
   function mapExportTableRows(headersRaw, dataRows, mode) {
@@ -1585,30 +1926,35 @@
             name: playerName,
             age: ageVal,
             nation: "FM27 Export",
+            pos: posText,
             role: roleText || posText,
+            club: "FM27 Export",
             fee: 0,
             wage: 0,
-            metric: ratingDisplay,
-            roleFit: fitScore,
+            ability: abilityStar || 2.5,
+            potential: potentialStar || abilityStar || 3.0,
             eu: infLower.includes("neu") ? "noneu" : "eu",
-            verdict: fitScore >= 78 ? "LOLOS MONEYBALL" : "IMPOR FM27"
+            shortlisted: false,
+            reason: "Impor F9 (" + [infText, styleText, noteText].filter(Boolean).join(", ") + ")"
           });
         }
       }
       return items;
     }
 
-    let nameIdx = headers.findIndex(h => h === "name" || h === "nama" || h.includes("player name"));
+    let nameIdx = headers.findIndex(h => h === "name" || h === "nama" || h === "player" || h.includes("player name"));
     if (nameIdx === -1) nameIdx = headers.findIndex(h => h.includes("name") || h.includes("nama"));
-    const posIdx = headers.findIndex(h => h === "position" || h === "pos" || h.includes("pos"));
+    const posIdx = headers.findIndex(h => h === "position" || h === "pos" || h === "best pos" || h.includes("pos"));
     const roleIdx = headers.findIndex(h => h === "best role" || h.includes("role"));
     const ageIdx = headers.findIndex(h => h === "age" || h.includes("usia"));
     const nationIdx = headers.findIndex(h => h === "nat" || h === "nation" || h.includes("nat") || h.includes("neg"));
+    const clubIdx = headers.findIndex(h => h === "club" || h === "based" || h.includes("club"));
     const hgIdx = headers.findIndex(h => h.includes("home") || h.includes("trained") || h === "hg");
     const wageIdx = headers.findIndex(h => h.includes("wage") || h.includes("gaji"));
     const contractIdx = headers.findIndex(h => h.includes("exp") || h.includes("contract") || h.includes("kontrak"));
     const valueIdx = headers.findIndex(h => h.includes("val") || h.includes("price") || h.includes("harga"));
-    const avRatIdx = headers.findIndex(h => h === "ability" || h.includes("av rat") || h.includes("rat"));
+    const abilityIdx = headers.findIndex(h => h === "ability" || h === "ca" || h.includes("av rat") || h.includes("rat"));
+    const potentialIdx = headers.findIndex(h => h === "potential" || h === "pa");
     const infIdx = headers.findIndex(h => h === "effectiveness" || h === "inf" || h.includes("info"));
 
     if (nameIdx === -1) {
@@ -1626,7 +1972,11 @@
       const posText = posIdx !== -1 && cells[posIdx] ? String(cells[posIdx]).trim() : "-";
       const roleText = roleIdx !== -1 && cells[roleIdx] ? String(cells[roleIdx]).trim() : "";
       const ageVal = ageIdx !== -1 && cells[ageIdx] ? (parseInt(cells[ageIdx], 10) || 22) : 22;
-      const ratingText = avRatIdx !== -1 && cells[avRatIdx] ? String(cells[avRatIdx]).trim() : "-";
+      const abilityRaw = abilityIdx !== -1 && cells[abilityIdx] ? String(cells[abilityIdx]).trim() : "2.5";
+      const potentialRaw = potentialIdx !== -1 && cells[potentialIdx] ? String(cells[potentialIdx]).trim() : abilityRaw;
+      const abilityNum = parseFloat(abilityRaw.replace(",", ".")) || 2.5;
+      const potentialNum = parseFloat(potentialRaw.replace(",", ".")) || abilityNum;
+      const attrs = extractAttributeMap(headers, cells);
 
       let hgStatus = "Non-HG";
       if (hgIdx !== -1 && cells[hgIdx]) {
@@ -1640,7 +1990,7 @@
       else if (infText.toLowerCase().includes("inj")) statusLabel = "Cedera";
       else if (infText.toLowerCase().includes("lst")) statusLabel = "Daftar Jual";
 
-      const fitScore = computeRoleFitScore({ age: ageVal, avRat: ratingText });
+      const fitScore = computeRoleFitScore({ age: ageVal, avRat: abilityRaw, attrs });
 
       if (mode === "squad") {
         items.push({
@@ -1652,22 +2002,27 @@
           wage: parseInt(rawWage, 10) || 0,
           contract: contractIdx !== -1 && cells[contractIdx] ? String(cells[contractIdx]).trim() : (infText || "-"),
           value: valueIdx !== -1 && cells[valueIdx] ? String(cells[valueIdx]).trim() : "-",
-          avRat: ratingText,
+          avRat: abilityRaw,
           roleFit: fitScore,
-          status: statusLabel
+          status: statusLabel,
+          attrs: attrs
         });
       } else {
         items.push({
           name: playerName,
           age: ageVal,
-          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : "-",
-          role: roleText || (posText !== "-" ? posText : "Target"),
+          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : "FM27 Export",
+          pos: posText,
+          role: roleText || posText,
+          club: clubIdx !== -1 && cells[clubIdx] ? String(cells[clubIdx]).trim() : "FM27 Export",
           fee: 0,
           wage: parseInt(rawWage, 10) || 0,
-          metric: ratingText,
-          roleFit: fitScore,
+          ability: abilityNum <= 5 ? abilityNum : (abilityNum / 40),
+          potential: potentialNum <= 5 ? potentialNum : (potentialNum / 40),
           eu: infText.toLowerCase().includes("neu") ? "noneu" : "eu",
-          verdict: fitScore >= 78 ? "LOLOS MONEYBALL" : "IMPOR FM27"
+          shortlisted: false,
+          attrs: attrs,
+          reason: "Hasil screening otomatis ekspor FM27 (" + (Object.keys(attrs).length ? Object.keys(attrs).length + " atribut terukur" : "berbasis CA/PA & usia") + ")"
         });
       }
     }
@@ -1736,13 +2091,49 @@
         p.squad = parsedSquad;
         saveState();
         renderAll();
-        statusBox.innerHTML = '<div class="state-banner" style="border-color:var(--accent-emerald);color:var(--accent-emerald-text);">Berhasil mengimpor ' + parsedSquad.length + ' pemain dari ' + file.name + ' dan merekam snapshot perkembangan skuad.</div>';
+        statusBox.innerHTML = '<div class="state-banner" style="border-color:var(--accent-emerald);color:var(--accent-emerald-text);">Berhasil mengimpor ' + parsedSquad.length + ' pemain dari ' + file.name + ', merekam snapshot, dan memperbarui rekomendasi penambal celah di tab Autonomous Moneyball.</div>';
       } catch (err) {
         statusBox.innerHTML = '<div class="state-banner state-error">Gagal membaca file: ' + err.message + '</div>';
       }
     };
     reader.onerror = function() {
       statusBox.innerHTML = '<div class="state-banner state-error">Terjadi kesalahan saat membuka file dari perangkat.</div>';
+    };
+    reader.readAsText(file);
+  }
+
+  function handleScoutingFile(file) {
+    const statusBox = document.getElementById("scouting-import-status");
+    if (!file) return;
+    statusBox.innerHTML = '<div class="state-banner state-loading">Memindai seluruh kandidat dari file ekspor FM27...</div>';
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+      try {
+        const imported = parseFM27ExportFile(evt.target.result, file.name, "scouting");
+        if (imported.length === 0) throw new Error("Tidak ada baris kandidat valid di file tersebut.");
+        const p = getActiveProfile();
+        const existingMap = new Map((p.scoutingPool || []).map(x => [x.name.toLowerCase(), x]));
+        let added = 0;
+        imported.forEach(item => {
+          const key = item.name.toLowerCase();
+          if (existingMap.has(key)) {
+            const old = existingMap.get(key);
+            existingMap.set(key, Object.assign({}, old, item, { shortlisted: old.shortlisted }));
+          } else {
+            existingMap.set(key, item);
+            added++;
+          }
+        });
+        p.scoutingPool = Array.from(existingMap.values());
+        saveState();
+        renderAll();
+        statusBox.innerHTML = '<div class="state-banner" style="border-color:var(--accent-emerald);color:var(--accent-emerald-text);">Berhasil memindai ' + imported.length + ' pemain dari ' + file.name + ' (' + added + ' kandidat baru masuk pool &amp; langsung dicocokkan ke celah skuad).</div>';
+      } catch (err) {
+        statusBox.innerHTML = '<div class="state-banner state-error">Gagal memindai file scouting: ' + err.message + '</div>';
+      }
+    };
+    reader.onerror = function() {
+      statusBox.innerHTML = '<div class="state-banner state-error">Gagal membaca file dari perangkat.</div>';
     };
     reader.readAsText(file);
   }
@@ -1766,6 +2157,28 @@
     });
   });
 
+  document.querySelectorAll("#mb-smart-filters .filter-chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#mb-smart-filters .filter-chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      activeSmartFilter = chip.getAttribute("data-mbfilter") || "all";
+      renderShortlist();
+    });
+  });
+
+  document.getElementById("btn-load-parma-targets").addEventListener("click", () => {
+    const p = getActiveProfile();
+    const existing = new Set((p.scoutingPool || []).map(x => x.name.toLowerCase()));
+    CURATED_PARMA_POOL.forEach(item => {
+      if (!existing.has(item.name.toLowerCase())) {
+        p.scoutingPool.push(JSON.parse(JSON.stringify(item)));
+      }
+    });
+    saveState();
+    renderAll();
+    document.getElementById("scouting-import-status").innerHTML = '<div class="state-banner" style="border-color:var(--accent-emerald);color:var(--accent-emerald-text);">Bank Target Moneyball Parma (16 kandidat lintas lini) telah dimuat dan dicocokkan ke celah skuad.</div>';
+  });
+
   document.getElementById("btn-toggle-theme").addEventListener("click", () => {
     state.theme = state.theme === "dark" ? "light" : "dark";
     saveState();
@@ -1774,6 +2187,7 @@
 
   document.getElementById("btn-reset-default").addEventListener("click", () => {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("fm27_copilot_state_v2_1_clean");
     localStorage.removeItem("fm27_copilot_state_v2_1");
     localStorage.removeItem("fm27_copilot_state_v2");
     localStorage.removeItem("fm27_copilot_state_v1");
@@ -1839,20 +2253,31 @@
     if (e.target.files && e.target.files[0]) handleSquadFile(e.target.files[0]);
   });
 
+  const sdz = document.getElementById("scouting-dropzone");
+  sdz.addEventListener("dragover", (e) => { e.preventDefault(); sdz.classList.add("dragover"); });
+  sdz.addEventListener("dragleave", () => sdz.classList.remove("dragover"));
+  sdz.addEventListener("drop", (e) => {
+    e.preventDefault();
+    sdz.classList.remove("dragover");
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) handleScoutingFile(e.dataTransfer.files[0]);
+  });
+  document.getElementById("scouting-file-input").addEventListener("change", (e) => {
+    if (e.target.files && e.target.files[0]) handleScoutingFile(e.target.files[0]);
+  });
+
   document.getElementById("league-rule-select").addEventListener("change", (e) => {
     const p = getActiveProfile();
     p.league = e.target.value;
     saveState();
     renderKPIs();
     renderSquad();
+    renderMoneyballSection();
     renderAIContext();
   });
 
   document.getElementById("squad-search").addEventListener("input", renderSquad);
-  document.getElementById("shortlist-filter").addEventListener("input", (e) => {
-    activeGapHighlight = e.target.value.trim().toLowerCase();
-    renderShortlist();
-  });
+  document.getElementById("shortlist-filter").addEventListener("input", renderShortlist);
+  document.getElementById("mb-sort-select").addEventListener("change", renderShortlist);
 
   document.getElementById("btn-assign-shadow").addEventListener("click", () => {
     const p = getActiveProfile();
@@ -1872,66 +2297,42 @@
     const name = document.getElementById("mb-name").value.trim();
     const age = parseInt(document.getElementById("mb-age").value, 10);
     const nation = document.getElementById("mb-nation").value.trim();
-    const role = document.getElementById("mb-role").options[document.getElementById("mb-role").selectedIndex].text.split("(")[0].trim();
-    const fee = parseFloat(document.getElementById("mb-fee").value);
-    const wage = parseInt(document.getElementById("mb-wage").value, 10);
-    const metric = parseFloat(document.getElementById("mb-metric").value);
+    const pos = document.getElementById("mb-role").value;
+    const roleLabel = document.getElementById("mb-role").options[document.getElementById("mb-role").selectedIndex].text.split("-")[1].trim();
+    const fee = parseFloat(document.getElementById("mb-fee").value) || 0;
+    const wage = parseInt(document.getElementById("mb-wage").value, 10) || 0;
+    const metric = parseFloat(document.getElementById("mb-metric").value) || 2.5;
     const eu = document.getElementById("mb-eu").value;
 
-    const reasons = [];
-    let score = 0;
+    const newCand = {
+      name,
+      age,
+      nation,
+      pos,
+      role: roleLabel,
+      club: "Input Manual",
+      fee,
+      wage,
+      ability: metric <= 5 ? metric : 3.0,
+      potential: metric <= 5 ? Math.min(5, metric + 1.0) : 4.0,
+      eu,
+      shortlisted: true,
+      reason: "Ditambahkan via uji manual."
+    };
 
-    if (age <= p.maxBuyAge) { score += 30; reasons.push("Usia " + age + " tahun masuk kriteria nilai jual kembali (<= " + p.maxBuyAge + " thn)."); }
-    else { reasons.push("Usia " + age + " tahun melewati batas ideal pembelian (" + p.maxBuyAge + " thn)."); }
-
-    if (wage <= p.wageCap) { score += 35; reasons.push("Gaji £" + wage.toLocaleString("en-US") + "/pekan aman di bawah Wage Cap klub."); }
-    else { reasons.push("Gaji £" + wage.toLocaleString("en-US") + "/pekan melampaui Wage Cap £" + p.wageCap.toLocaleString("en-US") + "."); }
-
-    if (metric >= 0.45) { score += 25; reasons.push("Output statistik per 90 menit (" + metric + ") melampaui ambang batas kompetisi."); }
-    else { reasons.push("Output statistik per 90 menit (" + metric + ") masih tergolong rata-rata."); }
-
-    const isNational = nation.toLowerCase().includes(p.nationalTarget.toLowerCase());
-    if (isNational) { score += 10; reasons.push("Bonus Proyek Timnas: talenta lokal " + p.nationalTarget + "."); }
-    if (eu === "noneu") { reasons.push("Perhatian Regulasi: memakan kuota Non-EU dari luar liga."); }
-
-    let verdict = "TOLAK / OVERPRICED";
-    let boxBorder = "var(--status-danger)";
-    if (score >= 80 && wage <= p.wageCap) {
-      verdict = isNational ? "PROYEK TIMNAS & LOLOS MONEYBALL" : "LOLOS MONEYBALL";
-      boxBorder = "var(--accent-emerald)";
-    } else if (score >= 55) {
-      verdict = "PERHATIAN / NEGOSIASI ULANG";
-      boxBorder = "var(--core-gold)";
-    }
+    const gaps = analyzeSquadGaps(p.squad || []);
+    const criticalKeys = new Set(gaps.filter(g => g.status !== "AMAN").map(g => g.key));
+    const ev = evaluateMoneyballCandidate(newCand, p, criticalKeys);
 
     document.getElementById("mb-audit-result").innerHTML =
-      '<div class="decision-box" style="border-left-color:' + boxBorder + ';">' +
-      '<strong>Hasil Audit (' + name + '): ' + verdict + ' (Role Fit / Skor: ' + score + '/100)</strong>' +
-      '<ul>' + reasons.map(r => '<li>' + r + '</li>').join("") + '</ul></div>';
+      '<div class="decision-box"><strong>' + name + ': ' + ev.verdict + ' (Skor Moneyball: ' + ev.score + '/100)</strong>' +
+      '<div class="metric-note" style="margin-top:4px;">Tag: ' + (ev.tags.join(", ") || "Standar") + '</div></div>';
 
-    p.shortlist.unshift({ name, age, nation, role, fee, wage, metric, roleFit: score, eu, verdict });
+    p.scoutingPool.unshift(newCand);
     saveState();
-    renderShortlist();
+    e.target.reset();
+    renderMoneyballSection();
     renderAIContext();
-  });
-
-  document.getElementById("scouting-file-input").addEventListener("change", (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(evt) {
-      try {
-        const imported = parseFM27ExportFile(evt.target.result, file.name, "scouting");
-        const p = getActiveProfile();
-        p.shortlist = imported.concat(p.shortlist);
-        saveState();
-        renderShortlist();
-        renderAIContext();
-      } catch (err) {
-        alert("Gagal impor shortlist: " + err.message);
-      }
-    };
-    reader.readAsText(file);
   });
 
   const dialog = document.getElementById("new-profile-dialog");
@@ -1952,7 +2353,7 @@
       maxBuyAge: parseInt(document.getElementById("np-age").value, 10) || 23,
       nationalTarget: document.getElementById("np-nation").value.trim(),
       squad: [],
-      shortlist: [],
+      scoutingPool: [],
       shadowMatrix: [],
       matchLogs: [],
       snapshots: [],
@@ -1970,7 +2371,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "fm27_copilot_v2_1_backup.json";
+    a.download = "fm27_copilot_v2_2_backup.json";
     a.click();
     URL.revokeObjectURL(url);
   });
