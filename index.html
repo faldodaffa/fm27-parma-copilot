@@ -430,7 +430,7 @@
     <div class="brand-block">
       <div class="club-crest-bar" aria-hidden="true"></div>
       <div>
-        <h1>FM27 Tactical &amp; Moneyball Co-Pilot <span class="tag tag-neutral" style="vertical-align:middle;margin-left:4px;">v2.0</span></h1>
+        <h1>FM27 Tactical &amp; Moneyball Co-Pilot <span class="tag tag-neutral" style="vertical-align:middle;margin-left:4px;">v2.1</span></h1>
         <p class="brand-sub" id="active-club-subtitle">Profil Aktif: Parma Calcio 1913 (Serie A)</p>
       </div>
     </div>
@@ -790,7 +790,7 @@
 </dialog>
 
 <footer>
-  <span>FM27 Tactical &amp; Moneyball Co-Pilot v2.0 (100% Offline Single-File)</span>
+  <span>FM27 Tactical &amp; Moneyball Co-Pilot v2.1 (100% Offline Single-File)</span>
   <span>Kompatibel FM View Exporter (F9 .html &amp; .csv) | Ekspor JSON untuk Sinkronisasi Laptop &amp; iPad</span>
 </footer>
 
@@ -798,7 +798,7 @@
 (function() {
   "use strict";
 
-  const STORAGE_KEY = "fm27_copilot_state_v2";
+  const STORAGE_KEY = "fm27_copilot_state_v2_1";
   let currentTacticPhase = "both";
 
   const LEAGUE_RULES = {
@@ -960,7 +960,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fm27_copilot_state_v1");
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fm27_copilot_state_v2") || localStorage.getItem("fm27_copilot_state_v1");
       if (!raw) return { activeId: "parma_fm27", theme: "dark", profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
       const parsed = JSON.parse(raw);
       if (!parsed.profiles || !parsed.activeId) throw new Error("Struktur data tidak valid");
@@ -1125,13 +1125,14 @@
   }
 
   function analyzeSquadGaps(squad) {
+    const getFullPos = p => String(p.pos || "");
     const lines = [
-      { key: "GK", label: "Penjaga Gawang (GK)", match: p => /\bgk\b/i.test(p.pos), minCount: 2 },
-      { key: "DC", label: "Bek Tengah (DC)", match: p => /\bd\s*\(c\)|\bdc\b/i.test(p.pos), minCount: 4 },
-      { key: "WB", label: "Wing-Back / Bek Sayap (DR/DL/WB)", match: p => /wb|d\s*\([rl]\)/i.test(p.pos), minCount: 3 },
-      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", match: p => /\bdm\b/i.test(p.pos), minCount: 3 },
-      { key: "AM", label: "Gelandang Kreatif / Sayap (MC/AM)", match: p => /\bm\s*\(c\)|\bam/i.test(p.pos), minCount: 3 },
-      { key: "ST", label: "Penyerang (ST)", match: p => /\bst\b/i.test(p.pos), minCount: 3 }
+      { key: "GK", label: "Penjaga Gawang (GK)", match: p => /^gk\b|\bgk\b/i.test(getFullPos(p)), minCount: 2 },
+      { key: "DC", label: "Bek Tengah (D (C) / DC)", match: p => /\bd\s*\([^)]*c[^)]*\)|\bdc\b/i.test(getFullPos(p)), minCount: 4 },
+      { key: "WB", label: "Wing-Back / Bek Sayap (D(R/L) / WB)", match: p => /\bwb\b|\bd\s*\([^)]*[rl][^)]*\)|\bdr\b|\bdl\b/i.test(getFullPos(p)), minCount: 3 },
+      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", match: p => /\bdm\b/i.test(getFullPos(p)), minCount: 3 },
+      { key: "AM", label: "Gelandang Kreatif / Sayap (M(C) / AM)", match: p => /\bm\s*\([^)]*[crl][^)]*\)|\bam\b|\bmc\b/i.test(getFullPos(p)), minCount: 3 },
+      { key: "ST", label: "Penyerang (ST (C) / ST)", match: p => /\bst\b/i.test(getFullPos(p)), minCount: 3 }
     ];
 
     return lines.map(line => {
@@ -1211,7 +1212,10 @@
       const cRows = alerts.map(a => {
         const label = String(a.status || a.contract);
         const isLoan = /pinjaman|loa/i.test(label + " " + a.contract);
-        const action = isLoan ? "Evaluasi opsi permanen vs Wage Cap; siapkan suksesor." : "Tindak lanjuti status kontrak/daftar jual sebelum jendela transfer ditutup.";
+        const isInjured = /cedera|inj/i.test(label + " " + a.contract);
+        const action = isLoan
+          ? "Evaluasi opsi permanen vs Wage Cap; siapkan suksesor."
+          : (isInjured ? "Pantau pemulihan medis & rotasi pemain pelapis." : "Tindak lanjuti status kontrak/daftar jual sebelum jendela transfer ditutup.");
         return "<tr><td><strong>" + a.name + "</strong></td><td>" + a.contract + " (" + a.status + ")</td><td>" + action + "</td></tr>";
       }).join("");
       contractBox.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Pemain</th><th>Status</th><th>Rekomendasi Tindakan</th></tr></thead><tbody>' + cRows + '</tbody></table></div>';
@@ -1288,20 +1292,90 @@
     });
   }
 
-  // Unified FM View Exporter (F9) HTML & CSV Table Mapper
+  // Unified FM View Exporter (F9) HTML & CSV Table Mapper (v2.1 Shifted-Header Fix)
   function mapExportTableRows(headersRaw, dataRows, mode) {
     const headers = headersRaw.map(h => String(h || "").trim().toLowerCase());
-    const hasViewExporterLayout = headers.includes("potential") && headers.includes("player") && headers.includes("best pos");
+    const isShiftedFm27View =
+      headers.includes("effectiveness") &&
+      headers.includes("potential") &&
+      headers.includes("ability") &&
+      headers.includes("age") &&
+      headers.includes("best role") &&
+      headers.includes("best pos") &&
+      headers.includes("style") &&
+      headers.includes("player");
+
+    if (isShiftedFm27View) {
+      const items = [];
+      for (let i = 0; i < dataRows.length; i++) {
+        const cells = dataRows[i];
+        const playerName = String(cells[3] || "").trim();
+        if (!playerName) continue;
+
+        const infText = String(cells[2] || "").trim();
+        const styleText = String(cells[4] || "").trim();
+        const posText = String(cells[5] || "-").trim() || "-";
+        const roleText = String(cells[6] || "").trim();
+        const ageVal = parseInt(cells[7], 10) || 22;
+        const abilityStar = parseFloat(String(cells[8] || "0").replace(",", ".")) || 0;
+        const potentialStar = parseFloat(String(cells[9] || "0").replace(",", ".")) || 0;
+        const noteText = String(cells[11] || "").trim();
+
+        const ratingDisplay = abilityStar > 0
+          ? abilityStar.toFixed(1) + "★ / " + potentialStar.toFixed(1) + "★"
+          : "-";
+
+        const infLower = infText.toLowerCase();
+        const hgStatus = infLower === "neu" ? "Non-EU" : "Non-HG";
+
+        let statusLabel = "Inti";
+        if (infLower.includes("loa")) statusLabel = "Pinjaman";
+        else if (infLower.includes("inj")) statusLabel = "Cedera";
+        else if (infLower.includes("lst")) statusLabel = "Daftar Jual";
+
+        const fitScore = computeRoleFitScore({
+          age: ageVal,
+          avRat: abilityStar > 0 ? abilityStar : 3.0
+        });
+
+        const posRoleLabel = roleText ? (posText + " (" + roleText + ")") : posText;
+        const infoLabel = [infText, styleText, noteText].filter(Boolean).join(" • ") || "-";
+
+        if (mode === "squad") {
+          items.push({
+            name: playerName,
+            age: ageVal,
+            pos: posRoleLabel,
+            nation: "FM27 Export",
+            hg: hgStatus,
+            wage: 0,
+            contract: infoLabel,
+            value: potentialStar > 0 ? (potentialStar.toFixed(1) + "★ PA") : "-",
+            avRat: ratingDisplay,
+            roleFit: fitScore,
+            status: statusLabel
+          });
+        } else {
+          items.push({
+            name: playerName,
+            age: ageVal,
+            nation: "FM27 Export",
+            role: roleText || posText,
+            fee: 0,
+            wage: 0,
+            metric: ratingDisplay,
+            roleFit: fitScore,
+            eu: infLower.includes("neu") ? "noneu" : "eu",
+            verdict: fitScore >= 78 ? "LOLOS MONEYBALL" : "IMPOR FM27"
+          });
+        }
+      }
+      return items;
+    }
 
     let nameIdx = headers.findIndex(h => h === "name" || h === "nama" || h.includes("player name"));
-    if (nameIdx === -1 && hasViewExporterLayout) {
-      nameIdx = headers.findIndex(h => h === "potential");
-    }
-    if (nameIdx === -1) {
-      nameIdx = headers.findIndex(h => h.includes("name") || h.includes("nama"));
-    }
-
-    const posIdx = headers.findIndex(h => h === "best pos" || h === "position" || h === "pos" || h.includes("pos"));
+    if (nameIdx === -1) nameIdx = headers.findIndex(h => h.includes("name") || h.includes("nama"));
+    const posIdx = headers.findIndex(h => h === "position" || h === "pos" || h.includes("pos"));
     const roleIdx = headers.findIndex(h => h === "best role" || h.includes("role"));
     const ageIdx = headers.findIndex(h => h === "age" || h.includes("usia"));
     const nationIdx = headers.findIndex(h => h === "nat" || h === "nation" || h.includes("nat") || h.includes("neg"));
@@ -1319,7 +1393,7 @@
     const items = [];
     for (let i = 0; i < dataRows.length; i++) {
       const cells = dataRows[i];
-      const playerName = (cells[nameIdx] || "").trim();
+      const playerName = String(cells[nameIdx] || "").trim();
       if (!playerName) continue;
 
       const rawWage = wageIdx !== -1 && cells[wageIdx] ? String(cells[wageIdx]).replace(/[^0-9]/g, "") : "0";
@@ -1348,7 +1422,7 @@
           name: playerName,
           age: ageVal,
           pos: roleText ? (posText + " (" + roleText + ")") : posText,
-          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : (hasViewExporterLayout ? "FM27 Export" : "-"),
+          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : "-",
           hg: hgStatus,
           wage: parseInt(rawWage, 10) || 0,
           contract: contractIdx !== -1 && cells[contractIdx] ? String(cells[contractIdx]).trim() : (infText || "-"),
@@ -1361,7 +1435,7 @@
         items.push({
           name: playerName,
           age: ageVal,
-          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : (hasViewExporterLayout ? "FM27 Export" : "-"),
+          nation: nationIdx !== -1 && cells[nationIdx] ? String(cells[nationIdx]).trim() : "-",
           role: roleText || (posText !== "-" ? posText : "Target"),
           fee: 0,
           wage: parseInt(rawWage, 10) || 0,
@@ -1374,7 +1448,6 @@
     }
     return items;
   }
-
   function parseFM27ExportFile(rawText, fileName, mode) {
     const isCsv = String(fileName || "").toLowerCase().endsWith(".csv");
     if (isCsv) {
@@ -1643,7 +1716,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "fm27_copilot_v2_backup.json";
+    a.download = "fm27_copilot_v2_1_backup.json";
     a.click();
     URL.revokeObjectURL(url);
   });
