@@ -1,59 +1,68 @@
-# FM27 Tactical & Moneyball Co-Pilot (Universal Edition)
+# FM27 Tactical & Moneyball Co-Pilot (v2.1)
 
-Pendamping manajerial dan taktis berbasis web tunggal (*single-file HTML*) untuk **Football Manager 2027**. Dirancang **100% offline**, ringan di laptop saat *match engine* berjalan, dan responsif untuk digunakan sebagai layar kedua di iPad maupun iPhone.
+Menang di Football Manager 2027 dengan klub kuda hitam atau tim papan tengah tidak harus bergantung pada taktik unduhan yang belum tentu cocok dengan skuad, anggaran, maupun aturan liga. **FM27 Tactical & Moneyball Co-Pilot v2.1** adalah asisten manajer berbasis web satu file (`index.html`) yang **100% offline, gratis, tanpa batas token, dan ringan dijalankan bersamaan saat pertandingan FM27 berlangsung**.
 
-Dilengkapi **Parma Calcio 1913 (Serie A)** sebagai profil bawaan (*default preset*) dengan fondasi taktik **WeserSaft 3-4-1-2**, namun tetap bersifat **universal** untuk klub dan liga mana saja.
+Dirancang dengan **Parma Calcio 1913 (Serie A)** sebagai profil bawaan (*WeserSaft 3-4-1-2*, proyek *Gli Azzurri*, dan manajemen rekrutan hemat ala *Moneyball*), aplikasi ini juga bersifat **universal** sehingga bisa dipakai untuk klub dan liga mana saja, serta terintegrasi langsung dengan file hasil ekspor plugin komunitas **FM View Exporter (`F9`)**.
 
----
+## Pembaruan Terbaru di v2.1
+
+- **Sinkronisasi Preset Skuad & Target Parma FM27:** Skuad bawaan profil Parma telah diperbarui agar selaras dengan database FM27 (Edoardo Corvi, Giovanni Daffara, Enrico Delprato, Sascha Britschgi, Mariano Troilo, Abdoulaye Ndiaye, Emanuele Valeri, Mandela Keita, Christian Ordoñez, Adrián Bernabé, Hans Nicolussi Caviglia, Giovanni Fabbian, Simone Lontani, El Bilal Touré, serta target *Moneyball* seperti Laciné Megnan, Winsley Boteli, dan Leonardo Bovio).
+- **Alur Kerja Lintas-Tab Terhubung (Tanpa Silo):**
+  - **War Room ke Gap Analysis & AI Bridge:** Strip status langsung di *War Room* menampilkan jumlah pemain cedera, item radar kontrak/pinjaman, dan lini yang butuh perhatian beserta tombol akses cepat.
+  - **Gap Analysis ke Shortlist & Shadow Squad:** Setiap kartu lini (`GK`, `DC`, `WB`, `DM`, `AM`, `ST`) memiliki tombol **Filter Shortlist** untuk menyaring kandidat posisi terkait dan tombol **Cek Shadow Squad**.
+  - **Shortlist ke Skuad & Penetapan Shadow Squad:** Kandidat di *Shortlist* bisa langsung dimasukkan ke daftar skuad (**Masuk Skuad**), dan pemain skuad aktif dapat ditetapkan langsung ke matriks **Shadow Squad** (`Pemain Inti`, `Suksesor`, atau `Prospek Loan Farm`).
+- **Parser Kolom Bergeser FM27 (`FM View Exporter`):** Mendeteksi otomatis susunan *header* bergeser pada hasil ekspor tabel FM27 (`Effectiveness`, `Potential`, `Ability`, `Age`, `Best Role`, `Best Pos`, `Style`, `Player`, `Inf`, `Picked`) sehingga usia asli, posisi, *best role*, bintang *Ability/Potential*, dan status pemain (`Inj`, `nEU`, `Loa`, `Lst`) terbaca akurat.
+- **Radar Kontrak, Pinjaman & Cedera Terpisah:** Pemain berstatus cedera (`Inj`) mendapat rekomendasi pemantauan medis & rotasi pelapis secara terpisah dari evaluasi pinjaman (`Loa`) maupun daftar jual/kontrak kritis (`Lst`).
+- **Migrasi Penyimpanan Otomatis (`v2.1`):** Menggunakan kunci `fm27_copilot_state_v2_1` di `localStorage` sambil tetap membaca data tersimpan dari versi `v2` maupun `v1` secara otomatis.
+
+## Kenapa Memakai Co-Pilot Ini?
+
+- **100% Offline & Tanpa Langganan:** Tidak butuh koneksi internet, akun berbayar, atau kuota harian. Seluruh data tersimpan langsung di browser perangkat kamu (`localStorage`).
+- **Ringan di Laptop & Nyaman di Layar Kedua:** Berjalan sebagai satu file HTML murni tanpa *backend* berat, sehingga sumber daya laptop tetap fokus ke *match engine* FM27, sementara layar kedua atau iPad/iPhone bisa dipakai memantau taktik dan skuad.
+- **Kompatibel Langsung dengan FM View Exporter (`F9`):** Mendukung impor file `.html` dan `.csv` hasil ekspor tabel FM27 (baik format kolom standar maupun tata letak *header* bergeser khas *FM View Exporter*), namun tetap bisa dipakai penuh secara manual tanpa plugin.
+- **Universal untuk Klub & Liga Lain:** Mulai dari profil bawaan Parma FM27 atau buat profil baru kapan saja dengan aturan liga dan batas gaji sendiri.
 
 ## Fitur Utama
 
-1. **Multi-Save & Universal Club Switcher**
-  - Beralih antar profil *save* klub dalam satu klik.
-  - Sudah terisi profil **Parma Calcio 1913** secara bawaan serta tombol **+ Profil Baru** untuk klub dan liga lain.
-2. **Matchday War Room & Decision Tree (Plan A / B / C)**
-  - Panduan penyesuaian taktik *real-time* berdasarkan situasi di lapangan (menit ke-60 buntu, menit ke-70+ mempertahankan keunggulan, kebobolan dari umpan silang, atau *wing-back* kelelahan).
-  - Checklist pra-pertandingan untuk menjaga 4 pilar *Tactical Effectiveness* (*Understanding, Ability, Buy-In, Next Match Info*) dan log evaluasi siklus 5 laga.
-3. **Impor Data FM27 (`Ctrl + P` HTML Parser)**
-  - Mendukung *drag & drop* file ekspor bawaan FM27 (*Print to Web Page* `.html`) dari layar **Squad** maupun **Scouting / Shortlist** tanpa perlu mengetik data secara manual.
-4. **Dynamic Moneyball & League Compliance Engine**
-  - Pemeriksaan otomatis regulasi pendaftaran skuad (**Serie A, Premier League, La Liga, Bundesliga, dan Custom Ruleset**).
-  - Kalkulator audit kelayakan transfer berdasarkan usia, *wage cap*, kuota pemain domestik/Non-EU, serta metrik performa per 90 menit.
-5. **Shadow Squad & Contract Radar**
-  - Pemetaan kedalaman skuad (1 Inti + 1 Suksesor + 1 Prospek *Loan Farm*) serta peringatan otomatis untuk pemain dengan sisa kontrak $\le 18$ bulan atau pemain pinjaman berisiko tinggi.
-6. **Local AI Bridge (Opsional)**
-  - *1-Click Context Builder* untuk menyalin ringkasan kondisi *save* secara instan, serta dukungan koneksi langsung ke server AI lokal (**LM Studio / Ollama**) di jaringan lokal (LAN) tanpa batas token dan tanpa internet.
+- **Matchday War Room & Decision Tree Dua Fase:** Panduan penyesuaian taktik real-time yang memisahkan instruksi **In Possession** (saat menguasai bola) dan **Out of Possession** (saat bertahan) untuk situasi menit ke-60 buntu, unggul tipis di menit ke-70+, kebobolan umpan silang, atau *wing-back* kelelahan, lengkap dengan *checklist* empat pilar kesiapan laga dan log evaluasi lima pertandingan.
+- **Skuad, Role Fit Score & Regulasi Liga:** Impor file `.html` atau `.csv` hasil **FM View Exporter (`F9`)**, hitung otomatis **Role Fit Score (0–100)** tiap pemain berdasarkan rating dan usia, serta audit kepatuhan kuota liga (**Serie A, Premier League, La Liga, Bundesliga, atau Custom Ruleset**) mencakup slot senior, slot U-22/U-21 gratis, HGC, HGN, kuota Non-EU, dan *wage cap*.
+- **Positional Gap Analysis & Audit Moneyball:** Pindai kedalaman 6 lini (`GK`, `DC`, `WB`, `DM`, `AM`, `ST`) secara otomatis untuk mendeteksi lini yang kekurangan pelapis (`CELAH KRITIS`) atau menua/bertumpu pada pemain cedera/pinjaman (`BUTUH REGENERASI`), serta uji kelayakan target transfer sebelum mengajukan tawaran.
+- **Shadow Squad, Radar Kontrak & Riwayat Snapshot:** Petakan dan kelola kedalaman tiap posisi (inti, suksesor, dan prospek *loan farm*), pantau kontrak kritis, pinjaman, atau cedera, serta rekam riwayat *snapshot* perkembangan skuad setiap kali melakukan impor data baru.
+- **Local AI Bridge (Opsional):** Salin ringkasan konteks *save* (termasuk temuan *Gap Analysis*, radar kontrak/cedera, dan *Shortlist*) dalam satu klik atau hubungkan ke server AI lokal (**LM Studio** atau **Ollama**) di jaringan lokal tanpa batas token.
 
----
+## Panduan Penggunaan
 
-## Cara Menggunakan
+### 1. Membuka Aplikasi
 
-### Opsi A: Jalankan Langsung Secara Lokal (100% Offline)
+- **Akses Langsung via GitHub Pages:** Buka tautan GitHub Pages *repository* ini dari browser di laptop, iPad, atau iPhone.
+- **Jalankan Offline dari File Lokal:** Simpan `index.html` ke komputer atau aplikasi *Files* / iCloud Drive di iPad/iPhone, lalu buka langsung di browser.
 
-1. Unduh file `index.html` (atau ubah nama `fm27_copilot.html` menjadi `index.html`).
-2. Buka langsung di browser laptop (Chrome, Edge, Firefox) atau simpan ke aplikasi *Files* / iCloud Drive untuk dibuka lewat Safari di iPad/iPhone.
+### 2. Membuat atau Memilih Profil Klub
 
-### Opsi B: Deploy ke GitHub Pages (Akses Lintas Perangkat)
+- Pilih profil **Parma Calcio 1913** di bagian atas untuk langsung mencoba preset bawaan, atau klik **Buat Profil Baru** untuk membuat profil *save* klub lain beserta batas gaji, batas usia beli, dan target negara.
+- Gunakan tombol **Export JSON** dan **Import JSON** kapan saja untuk memindahkan data progres dan riwayat *snapshot* antar perangkat (misalnya dari laptop ke iPad).
 
-1. Unggah `index.html` dan `README.md` ke *repository* GitHub Anda.
-2. Buka **Settings > Pages** pada *repository* tersebut.
-3. Pada bagian **Build and deployment**, pilih sumber **Deploy from a branch**, lalu pilih branch **`main`** dan folder **`/(root)`**, kemudian klik **Save**.
-4. Akses aplikasi melalui tautan `https://<username>.github.io/<nama-repository>/`.
+### 3. Mengimpor Data dari Football Manager 2027 (Opsional)
 
----
+Karena Sports Interactive menghapus fitur *Print / Export* bawaan sejak FM26, ekspor tabel pemain di FM27 dilakukan menggunakan plugin gratis **FM View Exporter** (oleh ElectroHugin):
 
-## Alur Impor Data dari FM27
+1. Pasang **FM View Exporter** di folder instalasi FM27.
+  - *Catatan Mode Offline:* Jika kamu menjalankan FM27 selalu dalam mode offline dan BepInEx gagal mengunduh *Unity base libraries* saat *startup* pertama, unduh manual `6000.3.18.zip` dari `unity.bepinex.dev` pada perangkat yang terhubung internet lalu letakkan di dalam folder `Football Manager 27\BepInEx\unity-libs\`.
+2. Di dalam game FM27, buka layar **Squad**, **Player Database**, atau **Shortlist**, lalu tekan **`F9`** dan tunggu proses *auto-scroll* selesai tanpa mengklik apa pun.
+3. Ambil file `.html` atau `.csv` hasilnya dari folder `Documents\Sports Interactive\FM View Exporter\`.
+4. Buka tab **Skuad & Regulasi Liga** atau **Audit Moneyball** pada aplikasi ini, lalu tarik dan lepas (*drag & drop*) file tersebut ke area impor.
 
-1. Di dalam Football Manager 2027, buka layar **Squad** atau **Scouting > Shortlist**.
-2. Pastikan kolom penting terlihat (Nama, Usia, Posisi, Kebangsaan, Status *Home-Grown*, Gaji, Kontrak, Valuasi, *Average Rating*).
-3. Tekan **`Ctrl + P`** (Windows) atau **`Cmd + P`** (Mac), pilih **Web Page**, lalu simpan file `.html`.
-4. Tarik dan lepas (*drag & drop*) file `.html` tersebut ke dalam tab **Skuad & Regulasi Liga** atau **Audit Moneyball** pada aplikasi.
+> **Catatan Kolom Ekspor:** Jika tampilan (*view*) FM27 yang diekspor tidak menyertakan kolom gaji (`Wage`) dan status *Home-Grown* (`HGC`/`HGN`), aplikasi tetap membaca usia, posisi, *role*, bintang *Ability/Potential*, dan status `nEU`/`Inj`/`Loa`/`Lst` dengan akurat, sementara gaji ditampilkan sebagai `£0`.
 
-> **Catatan Privasi & Sinkronisasi:** Seluruh data yang Anda impor disimpan secara lokal di browser masing-masing perangkat (`localStorage`), bukan di server GitHub. Gunakan tombol **Export JSON** dan **Import JSON** di bagian atas aplikasi untuk memindahkan progres *save* antara laptop dan iPad/iPhone.
+### 4. Menggunakan Saat Hari Pertandingan (*Matchday*)
 
----
+1. Selesaikan **Checklist 4 Pilar Tactical Effectiveness** sebelum laga dimulai.
+2. Buka **Decision Tree Pertandingan**, pilih mode fase (**Kedua Fase**, **In Possession**, atau **Out of Possession**), formasi aktif, dan kondisi laga di lapangan, lalu terapkan penyesuaian yang disarankan.
+3. Catat skor dan *xG* setelah pertandingan selesai pada **Log Evaluasi Siklus 5 Pertandingan** untuk memantau tren performa tim.
 
-## Teknologi
+## Deploy ke GitHub Pages
 
-- **Frontend:** HTML5, CSS3 (Tema Gelap & Terang), Vanilla JavaScript (*Zero-Dependency*, tanpa CDN eksternal).
-- **Data Parsing:** Browser native `DOMParser` & `FileReader` API.
+1. Pastikan file `index.html` dan `README.md` berada di *branch* utama (`main`) *repository* GitHub.
+2. Masuk ke **Settings > Pages** pada *repository*.
+3. Pilih **Deploy from a branch**, atur *branch* ke **`main`** dan folder ke **`/(root)`**, lalu simpan.
+4. Tunggu proses *build* selesai dan buka alamat `https://<username>.github.io/<nama-repository>/`.
