@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FM27 Tactical & Moneyball Co-Pilot v2.0 (FM View Exporter Edition)</title>
+<title>FM27 Tactical &amp; Moneyball Co-Pilot v2.1 (FM View Exporter Edition)</title>
 <style>
   :root {
     --bg-canvas: #0E131B;
@@ -12,20 +12,20 @@
     --border-subtle: #2A364C;
     --border-strong: #3B4C6B;
     --text-primary: #F1F5F9;
-    --text-secondary: #94A3B8;
-    --text-muted: #64748B;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
     --core-navy: #1E3A8A;
-    --core-navy-soft: rgba(30, 58, 138, 0.25);
+    --core-navy-soft: rgba(30, 58, 138, 0.28);
     --core-gold: #EAB308;
-    --core-gold-text: #FACC15;
-    --core-gold-soft: rgba(234, 179, 8, 0.14);
+    --core-gold-text: #FDE047;
+    --core-gold-soft: rgba(234, 179, 8, 0.16);
     --accent-emerald: #10B981;
-    --accent-emerald-text: #34D399;
-    --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+    --accent-emerald-text: #6EE7B7;
+    --accent-emerald-soft: rgba(16, 185, 129, 0.16);
     --status-danger: #EF4444;
-    --status-danger-text: #F87171;
-    --status-danger-soft: rgba(239, 68, 68, 0.14);
-    --focus-ring: #FACC15;
+    --status-danger-text: #FCA5A5;
+    --status-danger-soft: rgba(239, 68, 68, 0.18);
+    --focus-ring: #FDE047;
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-lg: 12px;
@@ -36,25 +36,26 @@
     --bg-surface: #FFFFFF;
     --bg-surface-alt: #EEF2F6;
     --border-subtle: #CBD5E1;
-    --border-strong: #94A3B8;
+    --border-strong: #64748B;
     --text-primary: #0F172A;
-    --text-secondary: #475569;
-    --text-muted: #64748B;
+    --text-secondary: #334155;
+    --text-muted: #475569;
     --core-navy: #1E3A8A;
-    --core-navy-soft: rgba(30, 58, 138, 0.08);
+    --core-navy-soft: rgba(30, 58, 138, 0.1);
     --core-gold: #CA8A04;
-    --core-gold-text: #A16207;
-    --core-gold-soft: rgba(202, 138, 4, 0.12);
+    --core-gold-text: #854D0E;
+    --core-gold-soft: rgba(202, 138, 4, 0.14);
     --accent-emerald: #059669;
-    --accent-emerald-text: #047857;
-    --accent-emerald-soft: rgba(5, 150, 105, 0.12);
+    --accent-emerald-text: #065F46;
+    --accent-emerald-soft: rgba(5, 150, 105, 0.14);
     --status-danger: #DC2626;
-    --status-danger-text: #B91C1C;
-    --status-danger-soft: rgba(220, 38, 38, 0.1);
+    --status-danger-text: #991B1B;
+    --status-danger-soft: rgba(220, 38, 38, 0.12);
     --focus-ring: #1E3A8A;
   }
 
   * { box-sizing: border-box; }
+  html, body { max-width: 100%; overflow-x: hidden; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -62,6 +63,13 @@
     color: var(--text-primary);
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+  }
+
+  .identity-motif-bar {
+    height: 3px;
+    background: linear-gradient(90deg, var(--core-gold) 0%, var(--core-gold) 34%, var(--core-navy) 34%, var(--core-navy) 100%);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
   }
 
   a[href], button, summary, select, input[type="file"], label[for] { cursor: pointer; }
@@ -92,10 +100,11 @@
     display: flex;
     align-items: center;
     gap: 12px;
+    min-width: 0;
   }
   .club-crest-bar {
     width: 6px;
-    height: 36px;
+    height: 38px;
     border-radius: 3px;
     background: linear-gradient(180deg, var(--core-gold) 0%, var(--core-navy) 100%);
     flex-shrink: 0;
@@ -105,11 +114,13 @@
     margin: 0;
     font-weight: 700;
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
   .brand-sub {
     font-size: 0.82rem;
     color: var(--text-secondary);
-    margin: 0;
+    margin: 2px 0 0;
+    overflow-wrap: anywhere;
   }
 
   .profile-controls {
@@ -126,6 +137,7 @@
     padding: 8px 12px;
     font-size: 0.9rem;
     min-height: 44px;
+    max-width: 100%;
   }
   select:hover, input:hover, textarea:hover { border-color: var(--border-strong); }
 
@@ -140,12 +152,15 @@
     border: 1px solid var(--border-subtle);
     background: var(--bg-surface-alt);
     color: var(--text-primary);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
+    text-decoration: none;
     transition: background-color 0.15s ease, border-color 0.15s ease;
+    white-space: nowrap;
   }
   .btn:hover { background: var(--core-navy-soft); border-color: var(--border-strong); }
   .btn:active { transform: translateY(1px); }
+  .btn-sm { min-height: 36px; padding: 5px 10px; font-size: 0.8rem; }
   .btn-primary {
     background: var(--core-navy);
     color: #FFFFFF;
@@ -193,6 +208,9 @@
     margin: 20px auto;
     padding: 0 20px 40px;
   }
+  @media (max-width: 600px) {
+    header, nav, main, footer { padding-left: 14px; padding-right: 14px; }
+  }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
 
@@ -204,7 +222,7 @@
     padding: 16px 20px;
     margin-bottom: 20px;
     display: grid;
-    grid-template-columns: 1.45fr 1fr 1fr 1fr;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr;
     gap: 16px;
   }
   @media (max-width: 900px) { .focal-banner { grid-template-columns: 1fr 1fr; } }
@@ -215,19 +233,21 @@
     font-weight: 600;
   }
   .metric-value {
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 700;
     margin-top: 2px;
+    overflow-wrap: anywhere;
   }
   .metric-note {
     font-size: 0.8rem;
     color: var(--text-muted);
     margin-top: 2px;
+    overflow-wrap: anywhere;
   }
 
   .split-layout {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1.2fr 0.8fr;
     gap: 20px;
     align-items: start;
   }
@@ -239,6 +259,7 @@
     border-radius: var(--radius-md);
     padding: 18px 20px;
     margin-bottom: 20px;
+    min-width: 0;
   }
   .panel h2 { font-size: 1.05rem; margin: 0 0 6px; }
   .panel h3 { font-size: 0.94rem; margin: 14px 0 8px; color: var(--text-primary); }
@@ -252,8 +273,9 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: var(--radius-sm);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
+    white-space: nowrap;
   }
   .tag-pass { background: var(--accent-emerald-soft); color: var(--accent-emerald-text); }
   .tag-warn { background: var(--core-gold-soft); color: var(--core-gold-text); }
@@ -262,6 +284,7 @@
 
   .phase-toggle {
     display: inline-flex;
+    flex-wrap: wrap;
     background: var(--bg-surface-alt);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -277,7 +300,7 @@
     font-size: 0.84rem;
     padding: 7px 14px;
     border-radius: var(--radius-sm);
-    min-height: 36px;
+    min-height: 44px;
   }
   .phase-btn.active {
     background: var(--core-navy);
@@ -294,6 +317,7 @@
     display: flex;
     flex-direction: column;
     gap: 4px;
+    min-width: 0;
   }
   .field label {
     font-size: 0.82rem;
@@ -304,7 +328,7 @@
   .dropzone {
     border: 2px dashed var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 20px;
+    padding: 18px;
     text-align: center;
     background: var(--bg-surface-alt);
     margin-bottom: 14px;
@@ -323,10 +347,10 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
   }
   th, td {
-    padding: 10px 12px;
+    padding: 9px 11px;
     text-align: left;
     border-bottom: 1px solid var(--border-subtle);
     white-space: nowrap;
@@ -337,6 +361,7 @@
     font-weight: 700;
   }
   tr:last-child td { border-bottom: none; }
+  tr.highlighted-row td { background: var(--core-gold-soft); }
 
   .checklist-item {
     display: flex;
@@ -349,6 +374,7 @@
   .checklist-item input[type="checkbox"] {
     width: 20px;
     height: 20px;
+    min-width: 20px;
     margin-top: 2px;
     accent-color: var(--accent-emerald);
   }
@@ -368,7 +394,7 @@
 
   .gap-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 12px;
     margin-top: 12px;
   }
@@ -377,20 +403,24 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
   }
   .gap-card-title {
-    font-size: 0.84rem;
+    font-size: 0.86rem;
     font-weight: 700;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   .state-banner {
-    padding: 14px 16px;
+    padding: 12px 16px;
     border-radius: var(--radius-sm);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     margin-bottom: 12px;
     border: 1px solid var(--border-subtle);
   }
@@ -398,13 +428,27 @@
   .state-loading { background: var(--core-gold-soft); color: var(--core-gold-text); border-color: var(--core-gold); }
   .state-error { background: var(--status-danger-soft); color: var(--status-danger-text); border-color: var(--status-danger); }
 
+  .cross-link-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--bg-surface-alt);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    font-size: 0.84rem;
+  }
+
   dialog {
     background: var(--bg-surface);
     color: var(--text-primary);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
     padding: 20px;
-    max-width: 540px;
+    max-width: 560px;
     width: calc(100% - 32px);
   }
   dialog::backdrop { background: rgba(0, 0, 0, 0.65); }
@@ -438,7 +482,7 @@
     <div class="profile-controls">
       <label for="profile-select" style="position:absolute;width:1px;height:1px;overflow:hidden;">Pilih Profil Save</label>
       <select id="profile-select" aria-label="Pilih Profil Save"></select>
-      <button type="button" class="btn btn-primary" id="btn-open-new-profile">+ Profil Baru</button>
+      <button type="button" class="btn btn-primary" id="btn-open-new-profile">Buat Profil Baru</button>
       <button type="button" class="btn" id="btn-export-json">Export JSON</button>
       <label for="import-json-input" class="btn" tabindex="0" role="button">Import JSON</label>
       <input type="file" id="import-json-input" accept=".json" style="display:none;">
@@ -458,7 +502,6 @@
 </nav>
 
 <main>
-  <!-- Focal Point Summary Strip -->
   <section class="focal-banner" aria-label="Ringkasan Status Klub">
     <div>
       <div class="metric-label">Taktik Utama &amp; Gaya</div>
@@ -477,13 +520,24 @@
     </div>
     <div>
       <div class="metric-label">Radar Kontrak &amp; Riwayat Impor</div>
-      <div class="metric-value num" id="kpi-contract-alert">1 Pemain</div>
+      <div class="metric-value num" id="kpi-contract-alert">0 Pemain</div>
       <div class="metric-note" id="kpi-national-target">Proyek Timnas: Italia | 0 Snapshot</div>
     </div>
   </section>
 
-  <!-- TAB 1: MATCHDAY WAR ROOM (In Possession vs Out of Possession Decision Tree) -->
+  <!-- TAB 1: MATCHDAY WAR ROOM -->
   <section id="panel-warroom" class="tab-panel active" role="tabpanel" aria-labelledby="tab-warroom">
+    <div class="panel">
+      <div class="identity-motif-bar" aria-hidden="true"></div>
+      <div class="cross-link-bar">
+        <span id="warroom-squad-bridge">Sinkronisasi Skuad: Memuat status kebugaran &amp; kedalaman lini...</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" id="btn-warroom-to-gap">Cek Celah Posisi</button>
+          <button type="button" class="btn btn-sm" id="btn-warroom-to-ai">Kirim Konteks ke AI</button>
+        </div>
+      </div>
+    </div>
+
     <div class="split-layout">
       <div>
         <div class="panel">
@@ -530,15 +584,15 @@
           <form id="match-log-form" class="form-grid">
             <div class="field">
               <label for="log-opponent">Lawan (Kandang/Tandang)</label>
-              <input type="text" id="log-opponent" placeholder="Misal: Bologna (H)" required>
+              <input type="text" id="log-opponent" placeholder="Contoh: Bologna (H)" required>
             </div>
             <div class="field">
               <label for="log-score">Skor Akhir</label>
-              <input type="text" id="log-score" placeholder="Misal: 2-1" required>
+              <input type="text" id="log-score" placeholder="Contoh: 2-1" required>
             </div>
             <div class="field">
               <label for="log-xg">xG Kita vs xG Lawan</label>
-              <input type="text" id="log-xg" placeholder="Misal: 1.65 - 0.82" required>
+              <input type="text" id="log-xg" placeholder="Contoh: 1.65 - 0.82" required>
             </div>
             <div class="field" style="justify-content:flex-end;">
               <button type="submit" class="btn btn-primary">Catat Laga</button>
@@ -580,15 +634,16 @@
     </div>
   </section>
 
-  <!-- TAB 2: SQUAD & LEAGUE COMPLIANCE (HTML + CSV Import + Role Fit Score + Quota Breakdown) -->
+  <!-- TAB 2: SQUAD & LEAGUE COMPLIANCE -->
   <section id="panel-squad" class="tab-panel" role="tabpanel" aria-labelledby="tab-squad">
     <div class="panel">
+      <div class="identity-motif-bar" aria-hidden="true"></div>
       <h2>Impor Skuad FM27 (Hasil FM View Exporter / F9: .html atau .csv)</h2>
       <p class="desc">Ekspor daftar pemain di FM27 menggunakan plugin <strong>FM View Exporter</strong> (tekan <strong>F9</strong> di layar skuad atau database), lalu tarik &amp; lepas file <code>.html</code> atau <code>.csv</code> ke sini. Setiap impor otomatis direkam sebagai <em>snapshot</em> perkembangan skuad.</p>
 
-      <div class="dropzone" id="squad-dropzone" tabindex="0">
+      <div class="dropzone" id="squad-dropzone" tabindex="0" aria-label="Area tarik dan lepas file ekspor skuad FM27">
         <p style="margin:0 0 8px;font-weight:600;">Tarik &amp; Lepas file ekspor skuad FM27 (.html / .csv) ke sini</p>
-        <label for="squad-file-input" class="btn btn-primary" role="button" tabindex="0">Pilih File .html / .csv dari Laptop/iPad</label>
+        <label for="squad-file-input" class="btn btn-primary" role="button" tabindex="0">Pilih File .html / .csv</label>
         <input type="file" id="squad-file-input" accept=".html,.htm,.csv" style="display:none;">
       </div>
 
@@ -607,7 +662,10 @@
         </div>
         <div class="field">
           <label for="squad-search">Cari Pemain / Posisi / Role Fit / Status</label>
-          <input type="text" id="squad-search" placeholder="Ketik nama, posisi, role, atau HGC...">
+          <input type="text" id="squad-search" placeholder="Ketik nama, posisi, role, atau status...">
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn" id="btn-squad-to-shadow">Buka Matriks Shadow Squad &amp; Radar</button>
         </div>
       </div>
 
@@ -616,11 +674,12 @@
     </div>
   </section>
 
-  <!-- TAB 3: MONEYBALL AUDITOR (Role Fit 0-100 + Gap Analysis + CSV/HTML Shortlist Import) -->
+  <!-- TAB 3: MONEYBALL AUDITOR -->
   <section id="panel-moneyball" class="tab-panel" role="tabpanel" aria-labelledby="tab-moneyball">
     <div class="panel">
+      <div class="identity-motif-bar" aria-hidden="true"></div>
       <h2>Positional Gap Analysis (Deteksi Celah Kedalaman Skuad)</h2>
-      <p class="desc">Pemindaian otomatis berdasarkan skuad aktif untuk menemukan lini yang kekurangan pelapis atau bertumpu pada pemain berusia tua / pinjaman.</p>
+      <p class="desc">Pemindaian otomatis berdasarkan skuad aktif untuk menemukan lini yang kekurangan pelapis atau bertumpu pada pemain berusia tua, cedera, atau pinjaman. Klik aksi lini untuk langsung memfilter kandidat atau mengecek Shadow Squad.</p>
       <div id="gap-analysis-container"></div>
     </div>
 
@@ -633,15 +692,15 @@
           <div class="form-grid">
             <div class="field">
               <label for="mb-name">Nama Pemain</label>
-              <input type="text" id="mb-name" placeholder="Misal: Johan Megnan" required>
+              <input type="text" id="mb-name" placeholder="Contoh: Laciné Megnan" required>
             </div>
             <div class="field">
               <label for="mb-age">Usia (Tahun)</label>
-              <input type="number" id="mb-age" min="15" max="40" value="20" required>
+              <input type="number" id="mb-age" min="15" max="40" value="19" required>
             </div>
             <div class="field">
               <label for="mb-nation">Kebangsaan</label>
-              <input type="text" id="mb-nation" placeholder="Misal: Italia / Prancis" required>
+              <input type="text" id="mb-nation" placeholder="Contoh: Prancis / Italia" required>
             </div>
             <div class="field">
               <label for="mb-role">Peran Target</label>
@@ -659,7 +718,7 @@
             </div>
             <div class="field">
               <label for="mb-wage">Permintaan Gaji (£/pekan)</label>
-              <input type="number" id="mb-wage" step="500" min="0" value="18000" required>
+              <input type="number" id="mb-wage" step="500" min="0" value="15000" required>
             </div>
             <div class="field">
               <label for="mb-metric">Nilai Metrik Utama /90</label>
@@ -682,9 +741,11 @@
       <div class="panel">
         <h2>Shortlist &amp; Target Tersimpan</h2>
         <p class="desc">Daftar kandidat hasil audit profil aktif, termasuk impor cepat dari file <code>.html</code> atau <code>.csv</code> hasil ekspor <strong>FM View Exporter</strong> (F9).</p>
-        <div style="margin-bottom:12px;">
-          <label for="scouting-file-input" class="btn" role="button" tabindex="0">Impor Shortlist FM View Exporter (.html / .csv)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+          <label for="scouting-file-input" class="btn" role="button" tabindex="0">Impor Shortlist (.html / .csv)</label>
           <input type="file" id="scouting-file-input" accept=".html,.htm,.csv" style="display:none;">
+          <label for="shortlist-filter" style="position:absolute;width:1px;height:1px;overflow:hidden;">Filter Shortlist</label>
+          <input type="text" id="shortlist-filter" placeholder="Filter nama atau peran..." style="min-height:38px;padding:6px 10px;font-size:0.84rem;">
         </div>
         <div id="shortlist-container"></div>
       </div>
@@ -694,21 +755,43 @@
   <!-- TAB 4: SHADOW SQUAD, CONTRACTS & SNAPSHOT HISTORY -->
   <section id="panel-shadow" class="tab-panel" role="tabpanel" aria-labelledby="tab-shadow">
     <div class="panel">
+      <div class="identity-motif-bar" aria-hidden="true"></div>
       <h2>Matriks Shadow Squad (1 Inti + 1 Suksesor + 1 Loan Farm)</h2>
-      <p class="desc">Pastikan setiap posisi inti memiliki suksesor siap pakai sebelum menjual bintang utama di harga puncak.</p>
+      <p class="desc">Pastikan setiap posisi inti memiliki suksesor siap pakai sebelum menjual bintang utama di harga puncak. Anda juga dapat menetapkan pemain dari skuad aktif ke slot Shadow Squad.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="shadow-slot-select">Pilih Slot Posisi</label>
+          <select id="shadow-slot-select"></select>
+        </div>
+        <div class="field">
+          <label for="shadow-tier-select">Peran Slot</label>
+          <select id="shadow-tier-select">
+            <option value="starter">Pemain Inti</option>
+            <option value="successor">Suksesor (Siap Masuk)</option>
+            <option value="loanFarm">Prospek Loan Farm (Casa Pia / Pinjaman)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="shadow-player-select">Pilih Pemain dari Skuad Aktif</label>
+          <select id="shadow-player-select"></select>
+        </div>
+        <div class="field" style="justify-content:flex-end;">
+          <button type="button" class="btn btn-primary" id="btn-assign-shadow">Tetapkan ke Shadow Squad</button>
+        </div>
+      </div>
       <div class="table-wrap" id="shadow-table-container"></div>
     </div>
 
     <div class="split-layout">
       <div class="panel">
-        <h2>Radar Kontrak Kritis &amp; Pemantauan Pinjaman</h2>
-        <p class="desc">Pemain dengan sisa kontrak &le; 18 bulan atau berstatus pinjaman otomatis ditandai untuk segera ditindaklanjuti.</p>
+        <h2>Radar Kontrak Kritis &amp; Pemantauan Pinjaman / Cedera</h2>
+        <p class="desc">Pemain berstatus cedera (Inj), pinjaman (Loa), daftar jual (Lst), atau kontrak kritis otomatis dipisahkan rekomendasinya.</p>
         <div id="contract-radar-container"></div>
       </div>
 
       <div class="panel">
         <h2>Riwayat Snapshot Perkembangan Skuad</h2>
-        <p class="desc">Perbandingan otomatis antar-impor FM View Exporter (perubahan rata-rata Role Fit Score, usia, dan pemain baru/keluar).</p>
+        <p class="desc">Perbandingan otomatis antar-impor FM View Exporter (perubahan rata-rata Role Fit Score, usia, dan pemain masuk/keluar).</p>
         <div id="snapshot-history-container"></div>
       </div>
     </div>
@@ -718,9 +801,11 @@
   <section id="panel-ai" class="tab-panel" role="tabpanel" aria-labelledby="tab-ai">
     <div class="split-layout">
       <div class="panel">
+        <div class="identity-motif-bar" aria-hidden="true"></div>
         <h2>1-Click Context Builder (Untuk AI Lokal / Offline)</h2>
-        <p class="desc">Ringkasan otomatis kondisi skuad, celah posisi, taktik, dan anggaran profil aktif. Salin dan tempel ke LM Studio atau Ollama tanpa perlu mengetik ulang konteks save.</p>
-        <textarea id="ai-context-box" rows="12" style="width:100%;font-family:monospace;font-size:0.84rem;" readonly></textarea>
+        <p class="desc">Ringkasan otomatis kondisi skuad, celah posisi, status kontrak/cedera, shortlist, taktik, dan anggaran profil aktif. Salin dan tempel ke LM Studio atau Ollama.</p>
+        <label for="ai-context-box" style="position:absolute;width:1px;height:1px;overflow:hidden;">Ringkasan Konteks Save Otomatis</label>
+        <textarea id="ai-context-box" rows="13" style="width:100%;font-family:monospace;font-size:0.84rem;" readonly></textarea>
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" class="btn btn-primary" id="btn-copy-context">Salin Ringkasan Konteks</button>
           <span id="copy-feedback" class="metric-note" style="align-self:center;" aria-live="polite"></span>
@@ -736,7 +821,7 @@
         </div>
         <div class="field" style="margin-bottom:10px;">
           <label for="ai-prompt">Pertanyaan ke Asisten Manajer Lokal</label>
-          <textarea id="ai-prompt" rows="3" placeholder="Misal: Berdasarkan celah skuad saya, posisi mana yang paling mendesak dibeli musim dingin ini?"></textarea>
+          <textarea id="ai-prompt" rows="3" placeholder="Contoh: Berdasarkan celah skuad saya, posisi mana yang paling mendesak dibeli?"></textarea>
         </div>
         <button type="button" class="btn btn-accent" id="btn-ask-local-ai">Kirim ke AI Lokal</button>
         <div id="local-ai-response" style="margin-top:14px;" aria-live="polite"></div>
@@ -745,7 +830,6 @@
   </section>
 </main>
 
-<!-- Modal Buat Profil Save Baru -->
 <dialog id="new-profile-dialog" aria-labelledby="dialog-title">
   <h2 id="dialog-title" style="margin-top:0;">Buat Profil Save Klub Baru</h2>
   <p class="desc">Gunakan co-pilot ini untuk klub dan liga mana saja di FM27.</p>
@@ -753,7 +837,7 @@
     <div class="form-grid">
       <div class="field">
         <label for="np-club">Nama Klub</label>
-        <input type="text" id="np-club" placeholder="Misal: Brighton &amp; Hove Albion" required>
+        <input type="text" id="np-club" placeholder="Contoh: Brighton &amp; Hove Albion" required>
       </div>
       <div class="field">
         <label for="np-league">Regulasi Liga</label>
@@ -767,11 +851,11 @@
       </div>
       <div class="field">
         <label for="np-tactic">Taktik Utama</label>
-        <input type="text" id="np-tactic" placeholder="Misal: 4-2-3-1 Control" required>
+        <input type="text" id="np-tactic" placeholder="Contoh: WeserSaft 3-4-1-2" required>
       </div>
       <div class="field">
         <label for="np-wage">Batas Gaji (£/pekan)</label>
-        <input type="number" id="np-wage" value="45000" step="1000" required>
+        <input type="number" id="np-wage" value="35000" step="1000" required>
       </div>
       <div class="field">
         <label for="np-age">Batas Usia Beli Maks.</label>
@@ -779,7 +863,7 @@
       </div>
       <div class="field">
         <label for="np-nation">Negara Target Proyek Timnas</label>
-        <input type="text" id="np-nation" placeholder="Misal: Inggris" required>
+        <input type="text" id="np-nation" placeholder="Contoh: Italia" required>
       </div>
     </div>
     <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
@@ -800,6 +884,7 @@
 
   const STORAGE_KEY = "fm27_copilot_state_v2_1";
   let currentTacticPhase = "both";
+  let activeGapHighlight = "";
 
   const LEAGUE_RULES = {
     serie_a: { label: "Serie A (25 Senior, U-22 Gratis, 4 HGC, 4 HGN, 2 Non-EU/musim)", maxSenior: 25, uFreeAge: 22, minHGC: 4, minHGN: 4, maxNonEU: 2 },
@@ -907,31 +992,41 @@
       maxBuyAge: 23,
       nationalTarget: "Italia",
       squad: [
-        { name: "Zion Suzuki", age: 24, pos: "GK", nation: "Jepang", hg: "Non-HG", wage: 24000, contract: "2029", value: "£18M", avRat: "7.04", roleFit: 74, status: "Inti" },
-        { name: "Alessandro Circati", age: 23, pos: "DC", nation: "Australia/Italia", hg: "HGC", wage: 19500, contract: "2029", value: "£14M", avRat: "7.12", roleFit: 78, status: "Inti" },
-        { name: "Diego Carlos", age: 33, pos: "DC", nation: "Brasil", hg: "Non-HG", wage: 52000, contract: "2027 (Pinjaman)", value: "Loan", avRat: "6.98", roleFit: 72, status: "Pinjaman" },
-        { name: "Enrico Delprato", age: 27, pos: "DC / WBR", nation: "Italia", hg: "HGN", wage: 22000, contract: "2028", value: "£9.5M", avRat: "7.05", roleFit: 76, status: "Inti" },
-        { name: "Emanuele Valeri", age: 28, pos: "WBL", nation: "Italia", hg: "HGN", wage: 21000, contract: "2028", value: "£8.2M", avRat: "7.01", roleFit: 75, status: "Inti" },
-        { name: "Mandela Keita", age: 24, pos: "DM / MC", nation: "Belgia", hg: "Non-HG", wage: 25000, contract: "2029", value: "£15M", avRat: "7.08", roleFit: 80, status: "Inti" },
-        { name: "Adrián Bernabé", age: 25, pos: "DM / AMC", nation: "Spanyol", hg: "HGC", wage: 23000, contract: "2027 (Kritis)", value: "£22M", avRat: "7.24", roleFit: 84, status: "Inti" },
-        { name: "Gaetano Oristanio", age: 24, pos: "AMC / ST", nation: "Italia", hg: "HGN", wage: 18500, contract: "2029", value: "£11M", avRat: "6.95", roleFit: 73, status: "Rotasi" },
-        { name: "Ange-Yoan Bonny", age: 23, pos: "ST", nation: "Prancis", hg: "HGC", wage: 20000, contract: "2029", value: "£19M", avRat: "7.15", roleFit: 79, status: "Inti" },
-        { name: "Mateo Pellegrino", age: 25, pos: "ST", nation: "Argentina/Italia", hg: "Non-HG", wage: 17500, contract: "2029", value: "£9M", avRat: "6.92", roleFit: 71, status: "Rotasi" }
+        { name: "Edoardo Corvi", age: 25, pos: "GK (BGK)", nation: "Italia", hg: "HGN", wage: 15000, contract: "2029", value: "£3M", avRat: "3.0★ / 3.5★", roleFit: 76, status: "Inti" },
+        { name: "Simone Ghidotti", age: 26, pos: "GK (GK)", nation: "Italia", hg: "HGN", wage: 8000, contract: "2027", value: "£333K", avRat: "2.5★ / 2.5★", roleFit: 70, status: "Rotasi" },
+        { name: "Giovanni Daffara", age: 21, pos: "GK (BGK)", nation: "Italia", hg: "HGN", wage: 9000, contract: "2031", value: "£6M", avRat: "2.5★ / 3.0★", roleFit: 72, status: "Cedera" },
+        { name: "Enrico Delprato", age: 26, pos: "D (R) (IFB)", nation: "Italia", hg: "HGN", wage: 28000, contract: "2029", value: "£8M", avRat: "3.5★ / 3.5★", roleFit: 82, status: "Inti" },
+        { name: "Sascha Britschgi", age: 19, pos: "D (R) (WB)", nation: "Swiss", hg: "Non-HG", wage: 2000, contract: "2030", value: "£23M", avRat: "3.0★ / 4.0★", roleFit: 80, status: "Inti" },
+        { name: "Abdoulaye Ndiaye", age: 24, pos: "D (C) (NCB)", nation: "Senegal", hg: "Non-EU", wage: 14000, contract: "2030", value: "£2M", avRat: "3.0★ / 3.5★", roleFit: 76, status: "Inti" },
+        { name: "Mariano Troilo", age: 23, pos: "D (C) (NCB)", nation: "Argentina", hg: "Non-EU", wage: 14000, contract: "2030", value: "£9M", avRat: "3.0★ / 4.0★", roleFit: 78, status: "Inti" },
+        { name: "Diego Carlos", age: 33, pos: "D (C) (BCB)", nation: "Brasil", hg: "Non-EU", wage: 52000, contract: "2028 (Pinjaman)", value: "Loan", avRat: "3.5★ / 3.5★", roleFit: 79, status: "Pinjaman" },
+        { name: "Lautaro Valenti", age: 27, pos: "D (C) (OCB)", nation: "Argentina", hg: "HGC", wage: 13000, contract: "2027", value: "£2M", avRat: "3.0★ / 3.0★", roleFit: 75, status: "Rotasi" },
+        { name: "Emanuele Valeri", age: 27, pos: "WB (L) (AWB)", nation: "Italia", hg: "HGN", wage: 20000, contract: "2028", value: "£6M", avRat: "3.5★ / 3.5★", roleFit: 82, status: "Inti" },
+        { name: "Franco Carboni", age: 23, pos: "D (L) (WB)", nation: "Argentina", hg: "Non-HG", wage: 7000, contract: "2030", value: "£2M", avRat: "2.5★ / 3.0★", roleFit: 73, status: "Rotasi" },
+        { name: "Mandela Keita", age: 24, pos: "DM (DM)", nation: "Belgia", hg: "Non-HG", wage: 23000, contract: "2029", value: "£11M", avRat: "3.5★ / 4.0★", roleFit: 83, status: "Inti" },
+        { name: "Christian Ordoñez", age: 21, pos: "DM (BBM)", nation: "Argentina", hg: "Non-EU", wage: 15000, contract: "2030", value: "£10M", avRat: "3.0★ / 5.0★", roleFit: 79, status: "Inti" },
+        { name: "Giovanni Fabbian", age: 23, pos: "DM (BBM)", nation: "Italia", hg: "HGN", wage: 34000, contract: "2030 (Pinjaman)", value: "Loan", avRat: "3.5★ / 4.0★", roleFit: 82, status: "Inti" },
+        { name: "Adrián Bernabé", age: 25, pos: "M (C) (CHM)", nation: "Spanyol", hg: "HGC", wage: 17000, contract: "2027 (Kritis)", value: "£8M", avRat: "3.5★ / 4.0★", roleFit: 83, status: "Cedera" },
+        { name: "Hans Nicolussi Caviglia", age: 26, pos: "M (C) (WCM)", nation: "Italia", hg: "HGN", wage: 14000, contract: "2030", value: "£10M", avRat: "3.0★ / 3.5★", roleFit: 77, status: "Cedera" },
+        { name: "Simone Lontani", age: 18, pos: "ST (C) (CHF)", nation: "Italia", hg: "HGC", wage: 6000, contract: "2030", value: "£12M", avRat: "2.5★ / 4.0★", roleFit: 76, status: "Inti" },
+        { name: "El Bilal Touré", age: 24, pos: "ST (C) (TF)", nation: "Mali", hg: "Non-HG", wage: 33000, contract: "2028 (Pinjaman)", value: "Loan", avRat: "3.5★ / 4.0★", roleFit: 82, status: "Inti" },
+        { name: "David Romero", age: 23, pos: "ST (C) (CHF)", nation: "Argentina", hg: "Non-EU", wage: 12000, contract: "2031", value: "£4M", avRat: "3.0★ / 4.0★", roleFit: 78, status: "Rotasi" },
+        { name: "Pontus Almqvist", age: 27, pos: "AM (R) (W)", nation: "Swedia", hg: "Non-HG", wage: 18000, contract: "2027", value: "£2M", avRat: "3.0★ / 3.0★", roleFit: 74, status: "Daftar Jual" }
       ],
       shortlist: [
-        { name: "Johan Megnan", age: 19, nation: "Prancis", role: "Striker", fee: 3.2, wage: 12000, metric: 0.54, roleFit: 82, eu: "eu", verdict: "LOLOS MONEYBALL" },
-        { name: "Winsley Boteli", age: 20, nation: "Swiss", role: "Striker", fee: 4.5, wage: 15000, metric: 0.49, roleFit: 79, eu: "eu", verdict: "LOLOS MONEYBALL" },
-        { name: "Francesco Pio Esposito", age: 21, nation: "Italia", role: "Striker", fee: 11.0, wage: 24000, metric: 0.51, roleFit: 83, eu: "eu", verdict: "PROYEK GLI AZZURRI" }
+        { name: "Laciné Megnan", age: 19, nation: "Prancis", role: "Striker", fee: 3.7, wage: 12000, metric: 0.54, roleFit: 84, eu: "eu", verdict: "LOLOS MONEYBALL" },
+        { name: "Winsley Boteli", age: 20, nation: "Swiss", role: "Striker", fee: 4.5, wage: 15000, metric: 0.49, roleFit: 80, eu: "eu", verdict: "LOLOS MONEYBALL" },
+        { name: "Leonardo Bovio", age: 18, nation: "Italia", role: "CB / DM", fee: 3.5, wage: 11000, metric: 0.82, roleFit: 82, eu: "eu", verdict: "PROYEK TIMNAS & LOLOS MONEYBALL" }
       ],
       shadowMatrix: [
-        { slot: "GK", starter: "Zion Suzuki (24)", successor: "Edoardo Corvi (25)", loanFarm: "Prospek Primavera / Casa Pia" },
-        { slot: "DC (Kanan)", starter: "Enrico Delprato (27)", successor: "Botond Balogh (24)", loanFarm: "Bek Muda Italia U-21" },
-        { slot: "DC (Tengah)", starter: "Alessandro Circati (23)", successor: "Mariano Troilo (23)", loanFarm: "Bek Tengah Fisik" },
-        { slot: "DC (Kiri)", starter: "Diego Carlos (Loan)", successor: "Lautaro Valenti (27)", loanFarm: "Target Bek Kiri U-22" },
-        { slot: "WBR / WBL", starter: "Valeri / Coulibaly", successor: "Mathias Løvik (22)", loanFarm: "Wing-Back Stamina 15+" },
-        { slot: "DM (Pivot)", starter: "Mandela Keita (24)", successor: "Nahuel Estévez (30)", loanFarm: "Regista / Ball-Winning U-21" },
-        { slot: "DM / AMC", starter: "Adrián Bernabé (25)", successor: "Gaetano Oristanio (24)", loanFarm: "Playmaker Italia U-21" },
-        { slot: "ST (Duet)", starter: "Bonny & Pellegrino", successor: "Benedyczak / Ondrejka", loanFarm: "Johan Megnan / Winsley Boteli" }
+        { slot: "GK", starter: "Edoardo Corvi (25)", successor: "Giovanni Daffara (21)", loanFarm: "Gianluca Astaldi (Casa Pia / Loan)" },
+        { slot: "DC (Kanan)", starter: "Enrico Delprato (26)", successor: "Karlo Pajsar (18)", loanFarm: "Nicolas Trabucchi (Loan)" },
+        { slot: "DC (Tengah)", starter: "Diego Carlos (33)", successor: "Mariano Troilo (23)", loanFarm: "Ludovico Varali (17)" },
+        { slot: "DC (Kiri)", starter: "Abdoulaye Ndiaye (24)", successor: "Lautaro Valenti (27)", loanFarm: "Roberto D'Intino (Loan)" },
+        { slot: "WBR / WBL", starter: "Sascha Britschgi (19) & Valeri (27)", successor: "Franco Carboni (23)", loanFarm: "Emanuele Lulli / Alessio Cacciamani" },
+        { slot: "DM / MC", starter: "Mandela Keita (24) & Bernabé (25)", successor: "Christian Ordoñez (21)", loanFarm: "Elia Plicco / Roberto Scaglione" },
+        { slot: "AM / Kreatif", starter: "Giovanni Fabbian (23)", successor: "Jacob Ondrejka (23)", loanFarm: "Alessandro Cardinali (Loan)" },
+        { slot: "ST (Duet)", starter: "El Bilal Touré (24) & Lontani (18)", successor: "David Romero (23)", loanFarm: "Daniel Mikołajewski / Winsley Boteli" }
       ],
       matchLogs: [],
       snapshots: [],
@@ -941,14 +1036,14 @@
 
   function computeRoleFitScore(pl) {
     if (typeof pl.roleFit === "number" && !isNaN(pl.roleFit)) return Math.max(0, Math.min(100, Math.round(pl.roleFit)));
-    const ratingVal = parseFloat(String(pl.avRat || "0").replace(",", "."));
+    const rawStr = String(pl.avRat || "0").replace(",", ".");
+    const starMatch = rawStr.match(/([0-5](?:\.[0-9])?)\s*★/);
+    const ratingVal = starMatch ? parseFloat(starMatch[1]) : parseFloat(rawStr);
     let base = 64;
     if (!isNaN(ratingVal)) {
       if (ratingVal <= 5.0) {
-        // Skala bintang FM View Exporter (0.0 - 5.0)
         base = 42 + ratingVal * 11.5;
       } else {
-        // Skala Average Rating pertandingan (6.00 - 8.00)
         base = 50 + (ratingVal - 6.2) * 24;
       }
     }
@@ -966,6 +1061,9 @@
       if (!parsed.profiles || !parsed.activeId) throw new Error("Struktur data tidak valid");
       Object.values(parsed.profiles).forEach(p => {
         if (!Array.isArray(p.snapshots)) p.snapshots = [];
+        if (!Array.isArray(p.shadowMatrix)) p.shadowMatrix = [];
+        if (!Array.isArray(p.shortlist)) p.shortlist = [];
+        if (!Array.isArray(p.matchLogs)) p.matchLogs = [];
         if (Array.isArray(p.squad)) {
           p.squad.forEach(pl => { if (typeof pl.roleFit !== "number") pl.roleFit = computeRoleFitScore(pl); });
         }
@@ -984,6 +1082,16 @@
 
   function getActiveProfile() {
     return state.profiles[state.activeId] || Object.values(state.profiles)[0];
+  }
+
+  function switchTab(targetPanelId) {
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      const isMatch = b.getAttribute("aria-controls") === targetPanelId;
+      b.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(p => {
+      p.classList.toggle("active", p.id === targetPanelId);
+    });
   }
 
   function applyTheme() {
@@ -1017,10 +1125,19 @@
     document.getElementById("kpi-wage-cap").textContent = "£" + Number(p.wageCap).toLocaleString("en-US") + " / pekan";
     document.getElementById("kpi-buy-age").textContent = "Target Beli: Usia ≤ " + p.maxBuyAge + " thn";
 
-    const criticalContracts = p.squad.filter(pl => String(pl.contract).includes("2027") || String(pl.contract).toLowerCase().includes("kritis") || String(pl.status).toLowerCase().includes("pinjaman"));
+    const criticalContracts = p.squad.filter(pl =>
+      String(pl.contract).includes("2027") ||
+      String(pl.contract).toLowerCase().includes("kritis") ||
+      /pinjaman|daftar jual|cedera|loa|lst|inj/i.test(String(pl.status) + " " + String(pl.contract))
+    );
     const snapCount = (p.snapshots || []).length;
     document.getElementById("kpi-contract-alert").textContent = criticalContracts.length + " Pemain";
     document.getElementById("kpi-national-target").textContent = "Proyek Timnas: " + p.nationalTarget + " | " + snapCount + " Snapshot";
+
+    const injuredCount = p.squad.filter(pl => /cedera|inj/i.test(String(pl.status) + " " + String(pl.contract))).length;
+    const gaps = analyzeSquadGaps(p.squad).filter(g => g.status !== "AMAN").length;
+    document.getElementById("warroom-squad-bridge").textContent =
+      "Sinkronisasi Skuad (" + p.squad.length + " pemain): " + injuredCount + " cedera aktif, " + criticalContracts.length + " item radar kontrak/pinjaman, " + gaps + " lini butuh perhatian.";
   }
 
   function renderDecisionTree() {
@@ -1116,23 +1233,23 @@
         "<td>" + pl.nation + "</td>" +
         "<td><span class='tag tag-neutral'>" + pl.hg + "</span></td>" +
         "<td class='num'><span class='tag " + wageClass + "'>£" + wageNum.toLocaleString("en-US") + "</span></td>" +
-        "<td>" + pl.contract + "</td>" +
+        "<td>" + pl.contract + " (" + pl.status + ")</td>" +
         "<td class='num'>" + pl.avRat + "</td>" +
         "</tr>";
     }).join("");
 
-    container.innerHTML = "<table><thead><tr><th>Nama</th><th>Usia</th><th>Posisi / Role</th><th>Role Fit</th><th>Negara</th><th>Status HG</th><th>Gaji/Pekan</th><th>Kontrak / Info</th><th>Rating</th></tr></thead><tbody>" + rows + "</tbody></table>";
+    container.innerHTML = "<table><thead><tr><th>Nama</th><th>Usia</th><th>Posisi / Role</th><th>Role Fit</th><th>Negara</th><th>Status HG</th><th>Gaji/Pekan</th><th>Kontrak &amp; Status</th><th>Rating</th></tr></thead><tbody>" + rows + "</tbody></table>";
   }
 
   function analyzeSquadGaps(squad) {
     const getFullPos = p => String(p.pos || "");
     const lines = [
-      { key: "GK", label: "Penjaga Gawang (GK)", match: p => /^gk\b|\bgk\b/i.test(getFullPos(p)), minCount: 2 },
-      { key: "DC", label: "Bek Tengah (D (C) / DC)", match: p => /\bd\s*\([^)]*c[^)]*\)|\bdc\b/i.test(getFullPos(p)), minCount: 4 },
-      { key: "WB", label: "Wing-Back / Bek Sayap (D(R/L) / WB)", match: p => /\bwb\b|\bd\s*\([^)]*[rl][^)]*\)|\bdr\b|\bdl\b/i.test(getFullPos(p)), minCount: 3 },
-      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", match: p => /\bdm\b/i.test(getFullPos(p)), minCount: 3 },
-      { key: "AM", label: "Gelandang Kreatif / Sayap (M(C) / AM)", match: p => /\bm\s*\([^)]*[crl][^)]*\)|\bam\b|\bmc\b/i.test(getFullPos(p)), minCount: 3 },
-      { key: "ST", label: "Penyerang (ST (C) / ST)", match: p => /\bst\b/i.test(getFullPos(p)), minCount: 3 }
+      { key: "GK", label: "Penjaga Gawang (GK)", shortlistKey: "gk", match: p => /(^|\W)gk(\W|$)/i.test(getFullPos(p)), minCount: 2 },
+      { key: "DC", label: "Bek Tengah (D (C) / DC)", shortlistKey: "cb", match: p => /d\s*\([^)]*c[^)]*\)|(^|\W)dc(\W|$)/i.test(getFullPos(p)), minCount: 4 },
+      { key: "WB", label: "Wing-Back / Bek Sayap (D(R/L) / WB)", shortlistKey: "wb", match: p => /(^|\W)wb(\W|$)|d\s*\([^)]*[rl][^)]*\)|(^|\W)dr(\W|$)|(^|\W)dl(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "DM", label: "Gelandang Bertahan / Pivot (DM)", shortlistKey: "dm", match: p => /(^|\W)dm(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "AM", label: "Gelandang Kreatif / Sayap (M(C) / AM)", shortlistKey: "am", match: p => /m\s*\([^)]*[crl][^)]*\)|(^|\W)am(\W|$)|(^|\W)mc(\W|$)/i.test(getFullPos(p)), minCount: 3 },
+      { key: "ST", label: "Penyerang (ST (C) / ST)", shortlistKey: "striker", match: p => /(^|\W)st(\W|$)/i.test(getFullPos(p)), minCount: 3 }
     ];
 
     return lines.map(line => {
@@ -1152,9 +1269,9 @@
       } else if (Number(avgAge) >= 27.5 || loanOrInj > 0) {
         status = "BUTUH REGENERASI";
         tagClass = "tag-warn";
-        note = count + " pemain (" + loanOrInj + " pinjaman/cedera, usia rata-rata " + avgAge + " thn). Siapkan suksesor U-23.";
+        note = count + " pemain (" + loanOrInj + " pinjaman/cedera, usia rata-rata " + avgAge + " thn). Siapkan suksesor.";
       }
-      return { label: line.label, status, tagClass, note };
+      return { key: line.key, shortlistKey: line.shortlistKey, label: line.label, status, tagClass, note };
     });
   }
 
@@ -1167,31 +1284,123 @@
     }
     const gaps = analyzeSquadGaps(p.squad);
     container.innerHTML = '<div class="gap-grid">' + gaps.map(g =>
-      '<div class="gap-card"><div class="gap-card-title"><span>' + g.label + '</span><span class="tag ' + g.tagClass + '">' + g.status + '</span></div>' +
-      '<div class="metric-note" style="color:var(--text-secondary);">' + g.note + '</div></div>'
+      '<div class="gap-card">' +
+      '<div><div class="gap-card-title"><span>' + g.label + '</span><span class="tag ' + g.tagClass + '">' + g.status + '</span></div>' +
+      '<div class="metric-note" style="color:var(--text-secondary);margin-top:6px;">' + g.note + '</div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+      '<button type="button" class="btn btn-sm gap-filter-btn" data-filter-term="' + g.shortlistKey + '">Filter Shortlist</button>' +
+      '<button type="button" class="btn btn-sm gap-shadow-btn">Cek Shadow Squad</button>' +
+      '</div></div>'
     ).join("") + '</div>';
+
+    container.querySelectorAll(".gap-filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const term = btn.getAttribute("data-filter-term") || "";
+        activeGapHighlight = term;
+        document.getElementById("shortlist-filter").value = term;
+        renderShortlist();
+        document.getElementById("shortlist-container").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    container.querySelectorAll(".gap-shadow-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        switchTab("panel-shadow");
+      });
+    });
   }
 
   function renderShortlist() {
     const p = getActiveProfile();
     const container = document.getElementById("shortlist-container");
+    const filterText = (document.getElementById("shortlist-filter").value || "").trim().toLowerCase();
+    const list = (p.shortlist || []).filter(s =>
+      !filterText ||
+      String(s.name).toLowerCase().includes(filterText) ||
+      String(s.role).toLowerCase().includes(filterText) ||
+      String(s.nation).toLowerCase().includes(filterText)
+    );
+
     if (!p.shortlist || p.shortlist.length === 0) {
       container.innerHTML = '<div class="state-banner state-empty">Belum ada kandidat di shortlist profil ini. Jalankan Audit Moneyball atau impor file FM View Exporter (.html / .csv).</div>';
       return;
     }
-    const rows = p.shortlist.map(s => {
+    if (list.length === 0) {
+      container.innerHTML = '<div class="state-banner state-empty">Tidak ada kandidat shortlist yang cocok dengan filter "' + filterText + '".</div>';
+      return;
+    }
+
+    const rows = list.map((s, idx) => {
       const tagClass = s.verdict.includes("LOLOS") || s.verdict.includes("PROYEK") ? "tag-pass" : (s.verdict.includes("PERHATIAN") ? "tag-warn" : "tag-fail");
       const fit = typeof s.roleFit === "number" ? s.roleFit : computeRoleFitScore({ age: s.age, avRat: s.metric });
-      return "<tr><td><strong>" + s.name + "</strong> (" + s.age + ")</td><td>" + s.role + "</td><td class='num'><span class='tag tag-neutral'>" + fit + "</span></td><td class='num'>£" + s.fee + "M</td><td class='num'>£" + Number(s.wage).toLocaleString("en-US") + "</td><td><span class='tag " + tagClass + "'>" + s.verdict + "</span></td></tr>";
+      const isMatch = activeGapHighlight && (String(s.role).toLowerCase().includes(activeGapHighlight) || String(s.name).toLowerCase().includes(activeGapHighlight));
+      return "<tr class='" + (isMatch ? "highlighted-row" : "") + "'>" +
+        "<td><strong>" + s.name + "</strong> (" + s.age + ")</td>" +
+        "<td>" + s.role + "</td>" +
+        "<td class='num'><span class='tag tag-neutral'>" + fit + "</span></td>" +
+        "<td class='num'>£" + s.fee + "M</td>" +
+        "<td class='num'>£" + Number(s.wage).toLocaleString("en-US") + "</td>" +
+        "<td><span class='tag " + tagClass + "'>" + s.verdict + "</span></td>" +
+        "<td><button type='button' class='btn btn-sm promote-shortlist-btn' data-idx='" + idx + "'>Masuk Skuad</button></td>" +
+        "</tr>";
     }).join("");
-    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Peran</th><th>Role Fit</th><th>Harga</th><th>Gaji</th><th>Keputusan</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+
+    container.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Kandidat</th><th>Peran</th><th>Role Fit</th><th>Harga</th><th>Gaji</th><th>Keputusan</th><th>Aksi</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+
+    container.querySelectorAll(".promote-shortlist-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.getAttribute("data-idx"), 10);
+        const item = list[idx];
+        if (!item) return;
+        const prof = getActiveProfile();
+        prof.squad.push({
+          name: item.name,
+          age: item.age,
+          pos: item.role,
+          nation: item.nation || "Target",
+          hg: item.eu === "noneu" ? "Non-EU" : "Non-HG",
+          wage: Number(item.wage) || 0,
+          contract: "Baru Direkrut",
+          value: item.fee ? ("£" + item.fee + "M") : "-",
+          avRat: String(item.metric || "-"),
+          roleFit: item.roleFit || 75,
+          status: "Inti"
+        });
+        saveState();
+        renderAll();
+        switchTab("panel-squad");
+      });
+    });
+  }
+
+  function renderShadowControls() {
+    const p = getActiveProfile();
+    const slotSel = document.getElementById("shadow-slot-select");
+    const playerSel = document.getElementById("shadow-player-select");
+    slotSel.innerHTML = "";
+    playerSel.innerHTML = "";
+
+    (p.shadowMatrix || []).forEach((row, i) => {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = row.slot;
+      slotSel.appendChild(opt);
+    });
+
+    (p.squad || []).forEach(pl => {
+      const opt = document.createElement("option");
+      opt.value = pl.name + " (" + pl.age + ")";
+      opt.textContent = pl.name + " - " + pl.pos + " (" + pl.age + " thn)";
+      playerSel.appendChild(opt);
+    });
   }
 
   function renderShadowAndContracts() {
     const p = getActiveProfile();
+    renderShadowControls();
     const shadowBox = document.getElementById("shadow-table-container");
     if (!p.shadowMatrix || p.shadowMatrix.length === 0) {
-      shadowBox.innerHTML = '<div class="state-banner state-empty" style="margin:12px;">Matriks Shadow Squad belum diisi untuk profil baru ini.</div>';
+      shadowBox.innerHTML = '<div class="state-banner state-empty" style="margin:12px;">Matriks Shadow Squad belum diisi untuk profil ini.</div>';
     } else {
       const sRows = p.shadowMatrix.map(row =>
         "<tr><td><strong>" + row.slot + "</strong></td><td>" + row.starter + "</td><td>" + row.successor + "</td><td>" + row.loanFarm + "</td></tr>"
@@ -1204,18 +1413,20 @@
       String(pl.contract).includes("2027") ||
       String(pl.contract).toLowerCase().includes("pinjaman") ||
       String(pl.contract).toLowerCase().includes("kritis") ||
-      /pinjaman|daftar jual|cedera|loa|lst/i.test(String(pl.status))
+      /pinjaman|daftar jual|cedera|loa|lst|inj/i.test(String(pl.status) + " " + String(pl.contract))
     );
     if (alerts.length === 0) {
-      contractBox.innerHTML = '<div class="state-banner state-empty">Tidak ada kontrak kritis, pemain daftar jual, atau pinjaman berisiko tinggi yang terdeteksi.</div>';
+      contractBox.innerHTML = '<div class="state-banner state-empty">Tidak ada kontrak kritis, cedera, pemain daftar jual, atau pinjaman yang terdeteksi.</div>';
     } else {
       const cRows = alerts.map(a => {
-        const label = String(a.status || a.contract);
-        const isLoan = /pinjaman|loa/i.test(label + " " + a.contract);
-        const isInjured = /cedera|inj/i.test(label + " " + a.contract);
-        const action = isLoan
-          ? "Evaluasi opsi permanen vs Wage Cap; siapkan suksesor."
-          : (isInjured ? "Pantau pemulihan medis & rotasi pemain pelapis." : "Tindak lanjuti status kontrak/daftar jual sebelum jendela transfer ditutup.");
+        const combined = String(a.status || "") + " " + String(a.contract || "");
+        const isInjured = /cedera|inj/i.test(combined);
+        const isLoan = /pinjaman|loa/i.test(combined);
+        const action = isInjured
+          ? "Pantau pemulihan medis & rotasi pelapis di posisi yang sama."
+          : (isLoan
+            ? "Evaluasi opsi permanen vs Wage Cap; siapkan suksesor di Shadow Squad."
+            : "Tindak lanjuti perpanjangan kontrak atau pelepasan sebelum bursa ditutup.");
         return "<tr><td><strong>" + a.name + "</strong></td><td>" + a.contract + " (" + a.status + ")</td><td>" + action + "</td></tr>";
       }).join("");
       contractBox.innerHTML = '<div class="table-wrap"><table><thead><tr><th>Pemain</th><th>Status</th><th>Rekomendasi Tindakan</th></tr></thead><tbody>' + cRows + '</tbody></table></div>';
@@ -1237,6 +1448,12 @@
     const p = getActiveProfile();
     const rule = LEAGUE_RULES[p.league] || LEAGUE_RULES.custom;
     const gaps = p.squad.length ? analyzeSquadGaps(p.squad).filter(g => g.status !== "AMAN").map(g => g.label + " (" + g.status + ")").join(", ") : "Belum dianalisis";
+    const radarNames = p.squad.filter(pl =>
+      String(pl.contract).includes("2027") ||
+      /pinjaman|daftar jual|cedera|loa|lst|inj/i.test(String(pl.status) + " " + String(pl.contract))
+    ).map(pl => pl.name + " [" + pl.status + "]").join(", ");
+    const topShortlist = (p.shortlist || []).slice(0, 4).map(s => s.name + " (" + s.role + ", fit " + (s.roleFit || "-") + ")").join(", ");
+
     const summary = [
       "=== KONTEKS SAVE FM27 ===",
       "Klub: " + p.clubName,
@@ -1246,6 +1463,8 @@
       "Proyek Pengembangan Timnas: " + p.nationalTarget,
       "Jumlah Skuad Terdaftar: " + p.squad.length + " pemain",
       "Celah Skuad Terdeteksi (Gap Analysis): " + (gaps || "Semua lini seimbang"),
+      "Radar Kontrak / Cedera / Pinjaman: " + (radarNames || "Tidak ada catatan kritis"),
+      "Shortlist Terpantau: " + (topShortlist || "Kosong"),
       "Ringkasan 5 Laga Terakhir: " + (p.matchLogs.length ? p.matchLogs.slice(-5).map(m => m.opponent + " " + m.score + " (xG " + m.xg + ")").join("; ") : "Belum ada catatan laga"),
       "Berikan saran taktis (In/Out of Possession) atau rekomendasi transfer yang patuh pada regulasi dan batas gaji di atas."
     ].join("\n");
@@ -1266,7 +1485,6 @@
     renderAIContext();
   }
 
-  // CSV Line Parser (supports comma & semicolon delimiter from FM View Exporter)
   function parseCsvRows(csvText) {
     const lines = csvText.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim().length > 0);
     if (lines.length < 2) return [];
@@ -1292,7 +1510,6 @@
     });
   }
 
-  // Unified FM View Exporter (F9) HTML & CSV Table Mapper (v2.1 Shifted-Header Fix)
   function mapExportTableRows(headersRaw, dataRows, mode) {
     const headers = headersRaw.map(h => String(h || "").trim().toLowerCase());
     const isShiftedFm27View =
@@ -1448,6 +1665,7 @@
     }
     return items;
   }
+
   function parseFM27ExportFile(rawText, fileName, mode) {
     const isCsv = String(fileName || "").toLowerCase().endsWith(".csv");
     if (isCsv) {
@@ -1521,15 +1739,15 @@
     reader.readAsText(file);
   }
 
-  // Event Listeners
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach(b => b.setAttribute("aria-selected", "false"));
-      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
-      btn.setAttribute("aria-selected", "true");
-      document.getElementById(btn.getAttribute("aria-controls")).classList.add("active");
+      switchTab(btn.getAttribute("aria-controls"));
     });
   });
+
+  document.getElementById("btn-warroom-to-gap").addEventListener("click", () => switchTab("panel-moneyball"));
+  document.getElementById("btn-warroom-to-ai").addEventListener("click", () => switchTab("panel-ai"));
+  document.getElementById("btn-squad-to-shadow").addEventListener("click", () => switchTab("panel-shadow"));
 
   document.querySelectorAll(".phase-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1613,6 +1831,22 @@
   });
 
   document.getElementById("squad-search").addEventListener("input", renderSquad);
+  document.getElementById("shortlist-filter").addEventListener("input", (e) => {
+    activeGapHighlight = e.target.value.trim().toLowerCase();
+    renderShortlist();
+  });
+
+  document.getElementById("btn-assign-shadow").addEventListener("click", () => {
+    const p = getActiveProfile();
+    const slotIdx = parseInt(document.getElementById("shadow-slot-select").value, 10);
+    const tier = document.getElementById("shadow-tier-select").value;
+    const chosenPlayer = document.getElementById("shadow-player-select").value;
+    if (p.shadowMatrix && p.shadowMatrix[slotIdx] && chosenPlayer) {
+      p.shadowMatrix[slotIdx][tier] = chosenPlayer;
+      saveState();
+      renderShadowAndContracts();
+    }
+  });
 
   document.getElementById("moneyball-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1660,6 +1894,7 @@
     p.shortlist.unshift({ name, age, nation, role, fee, wage, metric, roleFit: score, eu, verdict });
     saveState();
     renderShortlist();
+    renderAIContext();
   });
 
   document.getElementById("scouting-file-input").addEventListener("change", (e) => {
@@ -1673,6 +1908,7 @@
         p.shortlist = imported.concat(p.shortlist);
         saveState();
         renderShortlist();
+        renderAIContext();
       } catch (err) {
         alert("Gagal impor shortlist: " + err.message);
       }
