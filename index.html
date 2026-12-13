@@ -173,6 +173,11 @@
     border-color: var(--accent-emerald);
   }
   .btn-accent:hover { filter: brightness(1.06); }
+  .btn-danger-outline {
+    border-color: var(--status-danger);
+    color: var(--status-danger-text);
+  }
+  .btn-danger-outline:hover { background: var(--status-danger-soft); }
 
   nav {
     background: var(--bg-surface);
@@ -486,6 +491,7 @@
       <button type="button" class="btn" id="btn-export-json">Export JSON</button>
       <label for="import-json-input" class="btn" tabindex="0" role="button">Import JSON</label>
       <input type="file" id="import-json-input" accept=".json" style="display:none;">
+      <button type="button" class="btn btn-danger-outline" id="btn-reset-default" aria-label="Reset ke Preset Default Bersih">Reset Preset</button>
       <button type="button" class="btn" id="btn-toggle-theme" aria-label="Ganti Tema Terang atau Gelap">Tema: Gelap</button>
     </div>
   </div>
@@ -510,7 +516,7 @@
     </div>
     <div>
       <div class="metric-label">Kepatuhan Skuad Senior</div>
-      <div class="metric-value num" id="kpi-squad-cap">22 / 25</div>
+      <div class="metric-value num" id="kpi-squad-cap">15 / 25</div>
       <div class="metric-note" id="kpi-league-name">Aturan: Serie A (U-22 Gratis)</div>
     </div>
     <div>
@@ -882,7 +888,7 @@
 (function() {
   "use strict";
 
-  const STORAGE_KEY = "fm27_copilot_state_v2_1";
+  const STORAGE_KEY = "fm27_copilot_state_v2_1_clean";
   let currentTacticPhase = "both";
   let activeGapHighlight = "";
 
@@ -1055,7 +1061,7 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("fm27_copilot_state_v2") || localStorage.getItem("fm27_copilot_state_v1");
+      const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { activeId: "parma_fm27", theme: "dark", profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
       const parsed = JSON.parse(raw);
       if (!parsed.profiles || !parsed.activeId) throw new Error("Struktur data tidak valid");
@@ -1467,7 +1473,8 @@
       "Shortlist Terpantau: " + (topShortlist || "Kosong"),
       "Ringkasan 5 Laga Terakhir: " + (p.matchLogs.length ? p.matchLogs.slice(-5).map(m => m.opponent + " " + m.score + " (xG " + m.xg + ")").join("; ") : "Belum ada catatan laga"),
       "Berikan saran taktis (In/Out of Possession) atau rekomendasi transfer yang patuh pada regulasi dan batas gaji di atas."
-    ].join("\n");
+    ].join("
+");
     document.getElementById("ai-context-box").value = summary;
   }
 
@@ -1486,7 +1493,9 @@
   }
 
   function parseCsvRows(csvText) {
-    const lines = csvText.replace(/^\uFEFF/, "").split(/\r?\n/).filter(l => l.trim().length > 0);
+    const lines = csvText.replace(/^﻿/, "").split(/
+?
+/).filter(l => l.trim().length > 0);
     if (lines.length < 2) return [];
     const delimiter = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
     return lines.map(line => {
@@ -1764,6 +1773,16 @@
     applyTheme();
   });
 
+  document.getElementById("btn-reset-default").addEventListener("click", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("fm27_copilot_state_v2_1");
+    localStorage.removeItem("fm27_copilot_state_v2");
+    localStorage.removeItem("fm27_copilot_state_v1");
+    state = { activeId: "parma_fm27", theme: state.theme, profiles: JSON.parse(JSON.stringify(DEFAULT_PROFILES)) };
+    saveState();
+    renderAll();
+  });
+
   document.getElementById("profile-select").addEventListener("change", (e) => {
     state.activeId = e.target.value;
     saveState();
@@ -2007,7 +2026,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: [
-            { role: "system", content: "Anda adalah Asisten Manajer Football Manager 2027 yang disiplin pada data, taktik, dan aturan liga.\n" + context },
+            { role: "system", content: "Anda adalah Asisten Manajer Football Manager 2027 yang disiplin pada data, taktik, dan aturan liga.
+" + context },
             { role: "user", content: prompt }
           ],
           temperature: 0.4
