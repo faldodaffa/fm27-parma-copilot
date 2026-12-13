@@ -1473,8 +1473,7 @@
       "Shortlist Terpantau: " + (topShortlist || "Kosong"),
       "Ringkasan 5 Laga Terakhir: " + (p.matchLogs.length ? p.matchLogs.slice(-5).map(m => m.opponent + " " + m.score + " (xG " + m.xg + ")").join("; ") : "Belum ada catatan laga"),
       "Berikan saran taktis (In/Out of Possession) atau rekomendasi transfer yang patuh pada regulasi dan batas gaji di atas."
-    ].join("
-");
+    ].join("\n");
     document.getElementById("ai-context-box").value = summary;
   }
 
@@ -2026,8 +2025,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: [
-            { role: "system", content: "Anda adalah Asisten Manajer Football Manager 2027 yang disiplin pada data, taktik, dan aturan liga.
-" + context },
+            { role: "system", content: "Anda adalah Asisten Manajer Football Manager 2027 yang disiplin pada data, taktik, dan aturan liga.\n" + context },
             { role: "user", content: prompt }
           ],
           temperature: 0.4
